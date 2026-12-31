@@ -371,15 +371,15 @@
     <!-- Galeri Foto Polaroid (Ganti src dengan foto kalian sendiri!) -->
     <div class="polaroid-layer" id="polaroidLayer">
         <div class="polaroid p1" onclick="openPhoto(this)">
-            <img src="/src/assets/foto-1.jpeg">
+            <img src="src/assets/foto-1.jpeg">
             <div class="polaroid-caption">Me</div>
         </div>
         <div class="polaroid p2" onclick="openPhoto(this)">
-            <img src="/src/assets/foto-2.jpeg">
+            <img src="src/assets/foto-2.jpeg">
             <div class="polaroid-caption">Me</div>
         </div>
         <div class="polaroid p3" onclick="openPhoto(this)">
-            <img src="/src/assets/foto-3.jpeg">
+            <img src="src/assets/foto-3.jpeg">
             <div class="polaroid-caption">Me</div>
         </div>
     </div>
@@ -427,13 +427,28 @@
 
         // Countdown ke 1 Januari 2027
         const targetTime = new Date('January 1, 2027 00:00:00').getTime();
+        let celebrated = false;
         function updateTimer() {
             const diff = targetTime - Date.now();
             if (diff <= 0) {
                 document.getElementById('countdown').style.display = 'none';
                 document.getElementById('celebrate').style.display = 'block';
-                return;
+
+        // Ledakan kembang api besar otomatis sekali saat 00:00
+        if (!celebrated) {
+            celebrated = true;
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    launchRocket(
+                        Math.random() * cw * 0.8 + cw * 0.1,
+                        Math.random() * ch * 0.4 + ch * 0.1,
+                        i % 2 === 0 // selang-seling bentuk hati
+                    );
+                }, i * 250);
             }
+        }
+        return;
+    }
             const d = Math.floor(diff / 86400000);
             const h = Math.floor((diff % 86400000) / 3600000);
             const m = Math.floor((diff % 3600000) / 60000);
