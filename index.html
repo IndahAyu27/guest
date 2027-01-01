@@ -1,655 +1,743 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Happy New Year Sayang ✨</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background: #06060b;
-            color: #fff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            min-height: 100dvh;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            user-select: none;
-            perspective: 1200px;
-        }
-
-        .bg-glow {
-            position: fixed;
-            inset: -30%;
-            z-index: 0;
-            background:
-                radial-gradient(circle at 20% 25%, rgba(255, 77, 109, 0.24), transparent 45%),
-                radial-gradient(circle at 80% 75%, rgba(255, 209, 102, 0.18), transparent 45%),
-                radial-gradient(circle at 50% 50%, rgba(114, 9, 183, 0.16), transparent 55%);
-            filter: blur(60px);
-            animation: drift 12s ease-in-out infinite alternate;
-            pointer-events: none;
-        }
-
-        @keyframes drift {
-            0% { transform: scale(1) rotate(0deg); }
-            100% { transform: scale(1.15) rotate(8deg); }
-        }
-
-        canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            cursor: pointer;
-        }
-
-        /* ===== LAYAR PENDING (SEBELUM DIKLIK) ===== */
-        .intro {
-            position: relative;
-            z-index: 30;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 18px;
-            cursor: pointer;
-            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .intro.hide {
-            opacity: 0;
-            transform: scale(1.4);
-            filter: blur(12px);
-            pointer-events: none;
-        }
-
-        .orb-btn {
-            position: relative;
-            width: 112px;
-            height: 112px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #ff8fab, #ff4d6d 65%, #a4133c);
-            box-shadow: 0 0 40px rgba(255, 77, 109, 0.65), 0 0 90px rgba(255, 77, 109, 0.35), inset 0 2px 8px rgba(255, 255, 255, 0.6);
-            display: grid;
-            place-items: center;
-            font-size: 2.2rem;
-            animation: heartbeat 1.8s ease-in-out infinite;
-        }
-
-        .orb-ring {
-            position: absolute;
-            inset: -14px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(255, 143, 171, 0.5);
-            animation: ripple 2s ease-out infinite;
-        }
-
-        .orb-ring:nth-child(2) { animation-delay: 0.7s; }
-
-        @keyframes ripple {
-            0% { transform: scale(0.85); opacity: 0.9; }
-            100% { transform: scale(1.55); opacity: 0; }
-        }
-
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            14% { transform: scale(1.09); }
-            28% { transform: scale(1); }
-            42% { transform: scale(1.06); }
-            70% { transform: scale(1); }
-        }
-
-        .intro span {
-            font-size: 0.85rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: rgba(255, 229, 236, 0.85);
-        }
-
-        /* ===== GALERI POLAROID KENANGAN ===== */
-        .polaroid-layer {
-            position: fixed;
-            inset: 0;
-            z-index: 4;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 1.2s ease;
-        }
-
-        .polaroid-layer.show {
-            opacity: 1;
-        }
-
-        .polaroid {
-            position: absolute;
-            width: clamp(120px, 22vw, 175px);
-            background: #fff;
-            padding: 8px 8px 26px 8px;
-            border-radius: 4px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
-            pointer-events: auto;
-            cursor: pointer;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, z-index 0s;
-        }
-
-        .polaroid img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            border-radius: 2px;
-            display: block;
-            pointer-events: none;
-        }
-
-        .polaroid-caption {
-            font-family: 'Great Vibes', cursive;
-            color: #333;
-            font-size: 1.05rem;
-            text-align: center;
-            margin-top: 6px;
-            line-height: 1;
-        }
-
-        .polaroid:hover {
-            transform: scale(1.12) rotate(0deg) !important;
-            box-shadow: 0 25px 60px rgba(255, 77, 109, 0.45);
-            z-index: 20;
-        }
-
-        /* Posisi masing-masing foto di desktop */
-        .p1 { top: 12%; left: 7%; transform: rotate(-11deg); animation: floatP1 5s ease-in-out infinite; }
-        .p2 { bottom: 12%; left: 10%; transform: rotate(8deg); animation: floatP2 6s ease-in-out infinite; }
-        .p3 { top: 16%; right: 7%; transform: rotate(10deg); animation: floatP3 5.5s ease-in-out infinite; }
-
-        @keyframes floatP1 {
-            0%, 100% { margin-top: 0; }
-            50% { margin-top: -12px; }
-        }
-        @keyframes floatP2 {
-            0%, 100% { margin-bottom: 0; }
-            50% { margin-bottom: 12px; }
-        }
-        @keyframes floatP3 {
-            0%, 100% { margin-top: 0; }
-            50% { margin-top: 10px; }
-        }
-
-        /* Responsive HP: letakkan foto rapi di atas dan bawah kartu */
-        @media (max-width: 768px) {
-            .polaroid { width: 105px; padding: 5px 5px 18px 5px; }
-            .polaroid-caption { font-size: 0.85rem; margin-top: 4px; }
-            .p1 { top: 5%; left: 6%; transform: rotate(-9deg); }
-            .p2 { bottom: 5%; left: 10%; transform: rotate(7deg); }
-            .p3 { top: 6%; right: 6%; transform: rotate(8deg); }
-        }
-
-        /* ===== KARTU UTAMA (3D) ===== */
-        .stage {
-            position: relative;
-            z-index: 10;
-            width: min(90vw, 430px);
-            display: none;
-            opacity: 0;
-            transform: scale(0.8) translateY(30px);
-            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: auto;
-        }
-
-        .stage.show {
-            display: block;
-            opacity: 1;
-            transform: scale(1) translateY(0);
-        }
-
-        .card {
-            position: relative;
-            padding: 36px 24px;
-            border-radius: 30px;
-            text-align: center;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-            transform-style: preserve-3d;
-            transition: transform 0.15s ease-out;
-        }
-
-        .card-year {
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 6px;
-            color: #ffd166;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-            transform: translateZ(20px);
-        }
-
-        h1 {
-            font-family: 'Great Vibes', cursive;
-            font-size: clamp(2.5rem, 8.5vw, 3.6rem);
-            font-weight: 400;
-            line-height: 1.15;
-            background: linear-gradient(90deg, #fff, #ffc2d1, #ffd166, #fff);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shine 4s linear infinite;
-            filter: drop-shadow(0 0 22px rgba(255, 117, 143, 0.45));
-            margin-bottom: 24px;
-            transform: translateZ(45px);
-        }
-
-        @keyframes shine {
-            to { background-position: 200% center; }
-        }
-
-        .countdown {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 20px;
-            transform: translateZ(35px);
-        }
-
-        .time-box {
-            background: rgba(0, 0, 0, 0.38);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 16px;
-            padding: 12px 4px;
-        }
-
-        .time-val {
-            font-size: clamp(1.35rem, 5vw, 2rem);
-            font-weight: 800;
-            font-variant-numeric: tabular-nums;
-            color: #fff;
-            line-height: 1.1;
-            transition: transform 0.2s ease;
-        }
-
-        .time-val.pop {
-            transform: scale(1.2);
-            color: #ffd166;
-        }
-
-        .time-label {
-            font-size: 0.6rem;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: rgba(255, 255, 255, 0.55);
-            margin-top: 4px;
-        }
-
-        .celebrate-badge {
-            display: none;
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.7rem;
-            color: #ffd166;
-            margin-bottom: 18px;
-            transform: translateZ(35px);
-        }
-
-        .hint {
-            font-size: 0.7rem;
-            letter-spacing: 1.5px;
-            color: rgba(255, 255, 255, 0.45);
-            text-transform: uppercase;
-            transform: translateZ(15px);
-        }
-
-        /* ===== LIGHTBOX FOTO ===== */
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(10px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            gap: 14px;
-            padding: 20px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .lightbox.open {
-            display: flex;
-            opacity: 1;
-        }
-
-        .lightbox img {
-            max-width: min(90vw, 420px);
-            max-height: 70dvh;
-            border-radius: 12px;
-            border: 6px solid #fff;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
-            object-fit: cover;
-        }
-
-        .lightbox p {
-            font-family: 'Great Vibes', cursive;
-            font-size: 2rem;
-            color: #ffc2d1;
-        }
-
-        .lightbox small {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.75rem;
-            letter-spacing: 1px;
-        }
-    </style>
-</head>
-<body>
-    <div class="bg-glow"></div>
-    <canvas id="canvas"></canvas>
-
-    <!-- Pending Screen -->
-    <div class="intro" id="intro" onclick="startShow()">
-        <div class="orb-btn">
-            <div class="orb-ring"></div>
-            <div class="orb-ring"></div>
-            ❤️
-        </div>
-        <span>Tap to Open</span>
-    </div>
-
-    <!-- Galeri Foto Polaroid (Ganti src dengan foto kalian sendiri!) -->
-    <div class="polaroid-layer" id="polaroidLayer">
-        <div class="polaroid p1" onclick="openPhoto(this)">
-            <img src="src/assets/foto-1.jpeg">
-            <div class="polaroid-caption">Me</div>
-        </div>
-        <div class="polaroid p2" onclick="openPhoto(this)">
-            <img src="src/assets/foto-2.jpeg">
-            <div class="polaroid-caption">Me</div>
-        </div>
-        <div class="polaroid p3" onclick="openPhoto(this)">
-            <img src="src/assets/foto-3.jpeg">
-            <div class="polaroid-caption">Me</div>
-        </div>
-    </div>
-
-    <!-- Main Interactive Card -->
-    <div class="stage" id="stage">
-        <div class="card" id="card">
-            <div class="card-year">✨ 2027 ✨</div>
-            <h1>Happy New Year<br>Sayang</h1>
-
-            <div class="countdown" id="countdown">
-                <div class="time-box">
-                    <div class="time-val" id="days">00</div>
-                    <div class="time-label">Hari</div>
-                </div>
-                <div class="time-box">
-                    <div class="time-val" id="hours">00</div>
-                    <div class="time-label">Jam</div>
-                </div>
-                <div class="time-box">
-                    <div class="time-val" id="mins">00</div>
-                    <div class="time-label">Menit</div>
-                </div>
-                <div class="time-box">
-                    <div class="time-val" id="secs">00</div>
-                    <div class="time-label">Detik</div>
-                </div>
-            </div>
-
-            <div class="celebrate-badge" id="celebrate">Selamat Datang 2027 🥂</div>
-            <div class="hint">Sentuh layar atau klik foto</div>
-        </div>
-    </div>
-
-    <!-- Lightbox saat foto diklik -->
-    <div class="lightbox" id="lightbox" onclick="closePhoto()">
-        <img id="lbImg" src="" alt="Preview">
-        <p id="lbCap"></p>
-        <small>(Ketuk di mana saja untuk menutup)</small>
-    </div>
-
-    <script>
-        let started = false;
-        let lastSec = -1;
-
-        // Countdown ke 1 Januari 2027
-        const targetTime = new Date('January 1, 2027 00:00:00').getTime();
-        let celebrated = false;
-        function updateTimer() {
-            const diff = targetTime - Date.now();
-            if (diff <= 0) {
-                document.getElementById('countdown').style.display = 'none';
-                document.getElementById('celebrate').style.display = 'block';
-
-        // Ledakan kembang api besar otomatis sekali saat 00:00
-        if (!celebrated) {
-            celebrated = true;
-            for (let i = 0; i < 8; i++) {
-                setTimeout(() => {
-                    launchRocket(
-                        Math.random() * cw * 0.8 + cw * 0.1,
-                        Math.random() * ch * 0.4 + ch * 0.1,
-                        i % 2 === 0 // selang-seling bentuk hati
-                    );
-                }, i * 250);
-            }
-        }
-        return;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kejutan Tahun Baru 2027 🎆❤️</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            fredoka: ['Fredoka', 'sans-serif'],
+            quicksand: ['Quicksand', 'sans-serif'],
+          },
+          colors: {
+            pastel: {
+              pink: '#FFD6E0',
+              rose: '#FF8FAB',
+              deep: '#FB6F92',
+              peach: '#FFE5D9',
+              cream: '#FFF9F0',
+              mint: '#D8F3DC',
+              choco: '#6B4C4F',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
     }
-            const d = Math.floor(diff / 86400000);
-            const h = Math.floor((diff % 86400000) / 3600000);
-            const m = Math.floor((diff % 3600000) / 60000);
-            const s = Math.floor((diff % 60000) / 1000);
 
-            document.getElementById('days').textContent = String(d).padStart(2, '0');
-            document.getElementById('hours').textContent = String(h).padStart(2, '0');
-            document.getElementById('mins').textContent = String(m).padStart(2, '0');
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #FFF5F7 0%, #FFF9F0 45%, #FFE8DC 100%);
+      color: #6B4C4F;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
 
-            const secEl = document.getElementById('secs');
-            secEl.textContent = String(s).padStart(2, '0');
-            if (s !== lastSec) {
-                lastSec = s;
-                secEl.classList.add('pop');
-                setTimeout(() => secEl.classList.remove('pop'), 180);
-            }
-        }
-        setInterval(updateTimer, 250);
-        updateTimer();
+    /* Floating background blobs */
+    .bg-blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(55px);
+      opacity: 0.55;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatBlob 10s ease-in-out infinite alternate;
+    }
 
-        // Mulai pertunjukan
-        function startShow() {
-            if (started) return;
-            started = true;
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(20px, -25px) scale(1.08); }
+    }
 
-            document.getElementById('intro').classList.add('hide');
-            launchRocket(cw * 0.5, ch * 0.25, true);
-            setTimeout(() => launchRocket(cw * 0.22, ch * 0.35), 250);
-            setTimeout(() => launchRocket(cw * 0.78, ch * 0.32), 450);
+    /* Gentle floating animation */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatGentle 3.2s ease-in-out infinite;
+    }
+
+    /* Shake animation for wrong PIN */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-10px) rotate(-1deg); }
+      30% { transform: translateX(10px) rotate(1deg); }
+      45% { transform: translateX(-8px); }
+      60% { transform: translateX(8px); }
+      75% { transform: translateX(-4px); }
+      90% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    /* Gift box wiggle animation */
+    @keyframes giftWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-4deg) scale(1.03); }
+      40% { transform: rotate(4deg) scale(1.03); }
+      60% { transform: rotate(-3deg) scale(1.01); }
+      80% { transform: rotate(3deg) scale(1.01); }
+    }
+    .gift-wiggle {
+      animation: giftWiggle 2.2s ease-in-out infinite;
+    }
+
+    /* Gift lid fly open animation */
+    @keyframes lidFly {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(55px, -160px) rotate(38deg); opacity: 0; }
+    }
+    .lid-open {
+      animation: lidFly 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Box pop fade out */
+    @keyframes boxPopOut {
+      0% { transform: scale(1); opacity: 1; }
+      40% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(0.6) translateY(30px); opacity: 0; }
+    }
+    .box-open-out {
+      animation: boxPopOut 0.65s ease-in 0.25s forwards;
+    }
+
+    /* Card pop-in */
+    @keyframes cardPopIn {
+      0% { transform: scale(0.75) translateY(35px); opacity: 0; }
+      70% { transform: scale(1.03) translateY(-4px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .card-pop-in {
+      animation: cardPopIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Happy bounce for cat on gift card */
+    @keyframes happyJump {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      35% { transform: translateY(-14px) scale(0.95, 1.06); }
+      55% { transform: translateY(-12px) scale(1.04, 0.96); }
+      75% { transform: translateY(0) scale(1.06, 0.93); }
+    }
+    .animate-happy-jump {
+      animation: happyJump 1.8s ease-in-out infinite;
+    }
+
+    /* Keypad button tactile press */
+    .key-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      box-shadow: 0 4px 0 #F4C4D0;
+    }
+    .key-btn:hover {
+      background-color: #FFF0F5;
+    }
+    .key-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #F4C4D0;
+    }
+
+    /* Action button bubbly style */
+    .bubble-btn {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .bubble-btn:hover {
+      transform: translateY(-2px);
+    }
+    .bubble-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* Floating hug hearts */
+    @keyframes floatUpFade {
+      0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-180px) scale(1.3) rotate(var(--rot, 15deg)); opacity: 0; }
+    }
+    .hug-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: floatUpFade 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Screen transition */
+    .screen {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .screen-hidden {
+      opacity: 0;
+      transform: scale(0.95) translateY(12px);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+  </style>
+</head>
+<body class="relative flex items-center justify-center p-4 sm:p-6">
+  <!-- Decorative Pastel Background Blobs -->
+  <div class="bg-blob w-72 h-72 bg-pink-200 top-[-60px] left-[-60px]"></div>
+  <div class="bg-blob w-80 h-80 bg-orange-100 bottom-[-70px] right-[-50px]" style="animation-delay: -3s;"></div>
+  <div class="bg-blob w-56 h-56 bg-rose-100 top-1/2 left-1/3" style="animation-delay: -6s;"></div>
+
+  <!-- Confetti Canvas Overlay -->
+  <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+  <!-- Floating Toast Message (Replaces alert()) -->
+  <div
+    id="toastMessage"
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-white/95 border-2 border-pink-200 shadow-lg text-sm font-fredoka font-medium text-pastel-deep opacity-0 -translate-y-4 pointer-events-none transition-all duration-300"
+  >
+    Pelukan hangat terkirim! 🤗💕
+  </div>
+
+  <!-- Main App Container -->
+  <main class="relative z-10 w-full max-w-md mx-auto flex items-center justify-center min-h-[600px]">
+
+    <!-- ==================== SCREEN 1: PIN LOCK ==================== -->
+    <section
+      id="pinScreen"
+      class="screen w-full bg-white/85 backdrop-blur-md rounded-[2rem] border-4 border-white shadow-[0_20px_50px_rgba(251,111,146,0.18)] p-6 sm:p-8 flex flex-col items-center text-center"
+    >
+      <!-- Cute Cat Mascot SVG -->
+      <div id="catLockWrapper" class="animate-float mb-2">
+        <svg id="catLockSvg" viewBox="0 0 160 130" class="w-32 h-28 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Ear -->
+          <path d="M36 52 L26 16 L60 36 Z" fill="#FFE5D9" stroke="#6B4C4F" stroke-width="4" stroke-linejoin="round" />
+          <path d="M38 44 L33 25 L52 36 Z" fill="#FFB3C6" />
+          <!-- Right Ear -->
+          <path d="M124 52 L134 16 L100 36 Z" fill="#FFE5D9" stroke="#6B4C4F" stroke-width="4" stroke-linejoin="round" />
+          <path d="M122 44 L127 25 L108 36 Z" fill="#FFB3C6" />
+          <!-- Head -->
+          <ellipse cx="80" cy="74" rx="52" ry="44" fill="#FFF9F0" stroke="#6B4C4F" stroke-width="4" />
+          <!-- Forehead soft stripes -->
+          <path d="M74 34 Q80 42 86 34" stroke="#FFB3C6" stroke-width="4" stroke-linecap="round" />
+          <path d="M62 38 Q67 44 71 37" stroke="#FFB3C6" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M89 37 Q93 44 98 38" stroke="#FFB3C6" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Blushing Cheeks -->
+          <ellipse cx="47" cy="83" rx="9" ry="5.5" fill="#FFC2D1" opacity="0.85" />
+          <ellipse cx="113" cy="83" rx="9" ry="5.5" fill="#FFC2D1" opacity="0.85" />
+          <!-- Whiskers -->
+          <path d="M22 76 L37 78 M20 86 L36 84" stroke="#6B4C4F" stroke-width="3" stroke-linecap="round" />
+          <path d="M138 76 L123 78 M140 86 L124 84" stroke="#6B4C4F" stroke-width="3" stroke-linecap="round" />
+
+          <!-- Normal Eyes Group -->
+          <g id="catEyesNormal">
+            <circle cx="60" cy="70" r="6" fill="#6B4C4F" />
+            <circle cx="58" cy="68" r="2.2" fill="#FFFFFF" />
+            <circle cx="100" cy="70" r="6" fill="#6B4C4F" />
+            <circle cx="98" cy="68" r="2.2" fill="#FFFFFF" />
+            <!-- Cute Mouth -->
+            <path d="M73 80 Q76.5 85 80 80 Q83.5 85 87 80" stroke="#6B4C4F" stroke-width="3" stroke-linecap="round" fill="none" />
+          </g>
+
+          <!-- Confused/Sad Eyes Group (Hidden by default) -->
+          <g id="catEyesSad" class="hidden">
+            <path d="M53 67 L66 72 M53 72 L66 67" stroke="#6B4C4F" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M94 67 L107 72 M94 72 L107 67" stroke="#6B4C4F" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Wavy sad mouth -->
+            <path d="M72 86 Q80 78 88 86" stroke="#6B4C4F" stroke-width="3" stroke-linecap="round" fill="none" />
+          </g>
+
+          <!-- Happy Eyes Group (Hidden by default) -->
+          <g id="catEyesHappy" class="hidden">
+            <path d="M53 72 Q60 63 67 72" stroke="#6B4C4F" stroke-width="3.5" stroke-linecap="round" fill="none" />
+            <path d="M93 72 Q100 63 107 72" stroke="#6B4C4F" stroke-width="3.5" stroke-linecap="round" fill="none" />
+            <path d="M71 79 Q80 91 89 79 Z" fill="#FF8FAB" stroke="#6B4C4F" stroke-width="2.5" stroke-linejoin="round" />
+          </g>
+
+          <!-- Tiny Nose -->
+          <ellipse cx="80" cy="76" rx="4" ry="2.8" fill="#FF8FAB" />
+          <!-- Paws holding bottom -->
+          <ellipse cx="52" cy="115" rx="13" ry="9" fill="#FFF9F0" stroke="#6B4C4F" stroke-width="3.5" />
+          <ellipse cx="108" cy="115" rx="13" ry="9" fill="#FFF9F0" stroke="#6B4C4F" stroke-width="3.5" />
+        </svg>
+      </div>
+
+      <!-- Title & Status Text -->
+      <h1 class="font-fredoka text-2xl font-bold text-pastel-choco mb-1">
+        Halo Sayang! Masukin PIN Dulu ✨
+      </h1>
+      <p id="pinStatusText" class="text-sm font-semibold text-pastel-deep min-h-[20px] mb-1 transition-all">
+        Masukkan 4 angka spesial kita ya~
+      </p>
+      <p class="text-xs font-semibold text-pastel-choco/60 bg-pastel-peach/70 px-3 py-1 rounded-full mb-5">
+        Hint: Tanggal spesial kita (1234)
+      </p>
+
+      <!-- 4 Heart PIN Indicators -->
+      <div id="pinHearts" class="flex items-center justify-center gap-4 mb-6">
+        <span class="pin-dot text-2xl transition-transform duration-200 scale-100 text-pink-200">🤍</span>
+        <span class="pin-dot text-2xl transition-transform duration-200 scale-100 text-pink-200">🤍</span>
+        <span class="pin-dot text-2xl transition-transform duration-200 scale-100 text-pink-200">🤍</span>
+        <span class="pin-dot text-2xl transition-transform duration-200 scale-100 text-pink-200">🤍</span>
+      </div>
+
+      <!-- Interactive Keypad (0-9, Clear, Backspace) -->
+      <div id="keypadGrid" class="grid grid-cols-3 gap-3 w-full max-w-[260px]">
+        <button type="button" data-key="1" class="key-btn h-14 rounded-2xl bg-white border-2 border-pink-100 font-fredoka text-xl font-bold text-pastel-choco">1</button>
+        <button type="button" data-key="2" class="key-btn h-14 rounded-2xl bg-white border-2 border-pink-100 font-fredoka text-xl font-bold text-pastel-choco">2</button>
+        <button type="button" data-key="3" class="key-btn h-14 rounded-2xl bg-white border-2 border-pink-100 font-fredoka text-xl font-bold text-pastel-choco">3</button>
+        <button type="button" data-key="4" class="key-btn h-14 rounded-2xl bg-white border-2 border-pink-100 font-fredoka text-xl font-bold text-pastel-choco">4</button>
+        <button type="button" data-key="5" class="key-btn h-14 rounded-2xl bg-white border-2 border-pink-100 font-fredoka text-xl font-bold text-pastel-choco">5</button>
+        <button type="button" data-key="6" class="key-btn h-14 rounded-2xl bg-white border-2 border-pink-100 font-fredoka text-xl font-bold text-pastel-choco">6</button>
+        <button type="button" data-key="7" class="key-btn h-14 rounded-2xl bg-white border-2 border-pink-100 font-fredoka text-xl font-bold text-pastel-choco">7</button>
+        <button type="button" data-key="8" class="key-btn h-14 rounded-2xl bg-white border-2 border-pink-100 font-fredoka text-xl font-bold text-pastel-choco">8</button>
+        <button type="button" data-key="9" class="key-btn h-14 rounded-2xl bg-white border-2 border-pink-100 font-fredoka text-xl font-bold text-pastel-choco">9</button>
+        <button type="button" id="btnClear" class="key-btn h-14 rounded-2xl bg-pastel-peach/70 border-2 border-orange-100 font-fredoka text-sm font-bold text-pastel-choco">C</button>
+        <button type="button" data-key="0" class="key-btn h-14 rounded-2xl bg-white border-2 border-pink-100 font-fredoka text-xl font-bold text-pastel-choco">0</button>
+        <button type="button" id="btnBackspace" class="key-btn h-14 rounded-2xl bg-pastel-pink/50 border-2 border-pink-200 font-fredoka text-lg font-bold text-pastel-deep">⌫</button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: GIFT ANIMATION & SURPRISE ==================== -->
+    <section
+      id="giftScreen"
+      class="screen screen-hidden w-full flex flex-col items-center justify-center text-center"
+    >
+      <!-- STAGE A: Closed Gift Box waiting to be clicked -->
+      <div id="giftBoxStage" class="flex flex-col items-center justify-center py-8 px-4 w-full">
+        <div class="inline-block bg-white/90 border-2 border-pink-200 px-5 py-2 rounded-full shadow-sm mb-6 animate-bounce">
+          <p class="font-fredoka text-base sm:text-lg font-semibold text-pastel-deep">
+            Ada kado Tahun Baru 2027 buat kamu nih! Klik buat buka 🎁
+          </p>
+        </div>
+
+        <!-- Interactive SVG Gift Box -->
+        <button
+          id="openGiftBtn"
+          type="button"
+          aria-label="Buka Kado"
+          class="gift-wiggle focus:outline-none cursor-pointer transition-transform active:scale-95"
+        >
+          <svg viewBox="0 0 220 220" class="w-56 h-56 sm:w-64 sm:h-64 drop-shadow-xl" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft Ground Shadow -->
+            <ellipse cx="110" cy="196" rx="76" ry="12" fill="#F4C4D0" opacity="0.55" />
+
+            <!-- Gift Box Body -->
+            <g id="giftBody">
+              <rect x="42" y="102" width="136" height="90" rx="16" fill="#FFD6E0" stroke="#6B4C4F" stroke-width="5" />
+              <!-- Vertical Ribbon -->
+              <rect x="96" y="102" width="28" height="90" fill="#FF8FAB" stroke="#6B4C4F" stroke-width="4" />
+              <!-- Decorative Dots -->
+              <circle cx="64" cy="130" r="5" fill="#FFFFFF" opacity="0.8" />
+              <circle cx="76" cy="162" r="4" fill="#FFFFFF" opacity="0.8" />
+              <circle cx="156" cy="132" r="5" fill="#FFFFFF" opacity="0.8" />
+              <circle cx="144" cy="166" r="4" fill="#FFFFFF" opacity="0.8" />
+            </g>
+
+            <!-- Gift Box Lid (Flies away on click) -->
+            <g id="giftLid">
+              <!-- Cute Bow Left -->
+              <path d="M108 74 C82 32 42 52 72 78 C84 86 102 80 108 74 Z" fill="#FF8FAB" stroke="#6B4C4F" stroke-width="4.5" stroke-linejoin="round" />
+              <!-- Cute Bow Right -->
+              <path d="M112 74 C138 32 178 52 148 78 C136 86 118 80 112 74 Z" fill="#FF8FAB" stroke="#6B4C4F" stroke-width="4.5" stroke-linejoin="round" />
+              <!-- Center Knot -->
+              <circle cx="110" cy="76" r="10" fill="#FB6F92" stroke="#6B4C4F" stroke-width="4" />
+              <!-- Lid Base -->
+              <rect x="30" y="78" width="160" height="32" rx="12" fill="#FFE5D9" stroke="#6B4C4F" stroke-width="5" />
+              <!-- Lid Ribbon -->
+              <rect x="96" y="78" width="28" height="32" fill="#FF8FAB" stroke="#6B4C4F" stroke-width="4" />
+            </g>
+          </svg>
+        </button>
+
+        <p class="mt-4 text-xs font-semibold text-pastel-choco/60">
+          Tap berkali-kali atau klik sekali untuk kejutan ✨
+        </p>
+      </div>
+
+      <!-- STAGE B: Opened Surprise Greeting Card -->
+      <div
+        id="greetingCardStage"
+        class="hidden w-full bg-white/92 backdrop-blur-md rounded-[2rem] border-4 border-white shadow-[0_24px_60px_rgba(251,111,146,0.22)] p-6 sm:p-8 flex flex-col items-center text-center"
+      >
+        <!-- Top Ribbon Badge -->
+        <div class="inline-flex items-center gap-1.5 bg-pastel-peach text-pastel-choco px-4 py-1.5 rounded-full text-xs font-fredoka font-bold mb-3 border border-orange-100">
+          <span>🎆</span> Spesial Tahun Baru 2027 <span>❤️</span>
+        </div>
+
+        <!-- Happy Jumping Cat Sending Love SVG -->
+        <div class="animate-happy-jump my-1">
+          <svg viewBox="0 0 180 145" class="w-36 h-32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Floating mini hearts around cat -->
+            <path d="M26 42 C26 36 18 36 18 42 C18 48 26 54 26 54 C26 54 34 48 34 42 C34 36 26 36 26 42 Z" fill="#FF8FAB" />
+            <path d="M154 34 C154 29 147 29 147 34 C147 39 154 44 154 44 C154 44 161 39 161 34 C161 29 154 29 154 34 Z" fill="#FB6F92" />
+            <!-- Left Ear -->
+            <path d="M50 56 L40 20 L74 40 Z" fill="#FFE5D9" stroke="#6B4C4F" stroke-width="4" stroke-linejoin="round" />
+            <path d="M52 48 L47 29 L66 40 Z" fill="#FFB3C6" />
+            <!-- Right Ear -->
+            <path d="M130 56 L140 20 L106 40 Z" fill="#FFE5D9" stroke="#6B4C4F" stroke-width="4" stroke-linejoin="round" />
+            <path d="M128 48 L133 29 L114 40 Z" fill="#FFB3C6" />
+            <!-- Head -->
+            <ellipse cx="90" cy="78" rx="48" ry="41" fill="#FFF9F0" stroke="#6B4C4F" stroke-width="4" />
+            <!-- Cheeks -->
+            <ellipse cx="58" cy="85" rx="9" ry="5.5" fill="#FFC2D1" opacity="0.9" />
+            <ellipse cx="122" cy="85" rx="9" ry="5.5" fill="#FFC2D1" opacity="0.9" />
+            <!-- Happy Eyes -->
+            <path d="M64 74 Q71 64 78 74" stroke="#6B4C4F" stroke-width="3.8" stroke-linecap="round" fill="none" />
+            <path d="M102 74 Q109 64 116 74" stroke="#6B4C4F" stroke-width="3.8" stroke-linecap="round" fill="none" />
+            <!-- Nose & Happy Mouth -->
+            <ellipse cx="90" cy="79" rx="3.8" ry="2.6" fill="#FF8FAB" />
+            <path d="M81 84 Q90 96 99 84 Z" fill="#FF8FAB" stroke="#6B4C4F" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- Holding a big heart -->
+            <path d="M90 132 C90 132 62 114 62 99 C62 89 74 86 82 94 L90 102 L98 94 C106 86 118 89 118 99 C118 114 90 132 90 132 Z" fill="#FB6F92" stroke="#6B4C4F" stroke-width="3.5" stroke-linejoin="round" />
+            <!-- Little paws on heart -->
+            <ellipse cx="70" cy="108" rx="8" ry="6" fill="#FFF9F0" stroke="#6B4C4F" stroke-width="3" />
+            <ellipse cx="110" cy="108" rx="8" ry="6" fill="#FFF9F0" stroke="#6B4C4F" stroke-width="3" />
+          </svg>
+        </div>
+
+        <!-- Sweet Greeting Message -->
+        <h2 class="font-fredoka text-2xl sm:text-3xl font-bold text-pastel-deep mb-2">
+          Selamat Tahun Baru 2027, Sayang! 🎆❤️
+        </h2>
+        <div class="bg-pastel-cream border-2 border-dashed border-pink-200 rounded-2xl p-4 sm:p-5 mb-6 text-sm sm:text-base leading-relaxed font-semibold text-pastel-choco">
+          <p class="mb-2">
+            Bersyukur banget bisa melewati tahun 2026 bareng kamu. Terima kasih ya sudah selalu jadi alasan senyum, tempat pulang paling nyaman, dan terima kasih untuk semua tawa serta dukunganmu selama ini. 🌷
+          </p>
+          <p>
+            Di tahun 2027 ini, semoga kita tetap bareng terus, makin sayang, selalu diberi kesehatan, dan semua impian kamu satu per satu tercapai ya! ✨
+          </p>
+          <p class="mt-3 font-fredoka text-pastel-deep text-base">
+            — I love you so much! 💕
+          </p>
+        </div>
+
+        <!-- Interactive Cute Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 w-full">
+          <button
+            id="btnHug"
+            type="button"
+            class="bubble-btn flex-1 min-w-[140px] py-3 px-4 rounded-2xl bg-gradient-to-b from-pink-400 to-pastel-deep text-white font-fredoka font-semibold text-sm shadow-[0_5px_0_#D84D72] active:shadow-[0_2px_0_#D84D72]"
+          >
+            Kirim Peluk Hangat 🤗
+          </button>
+          <button
+            id="btnConfetti"
+            type="button"
+            class="bubble-btn flex-1 min-w-[140px] py-3 px-4 rounded-2xl bg-pastel-peach text-pastel-choco font-fredoka font-semibold text-sm border-2 border-orange-100 shadow-[0_5px_0_#F2C8B3] active:shadow-[0_2px_0_#F2C8B3]"
+          >
+            Rayakan Lagi! 🎉
+          </button>
+        </div>
+
+        <button
+          id="btnRelock"
+          type="button"
+          class="bubble-btn mt-4 py-2 px-5 rounded-full bg-white text-pastel-choco/75 font-fredoka font-semibold text-xs border-2 border-pink-100 hover:text-pastel-deep hover:border-pink-200 transition-colors"
+        >
+          Kunci Lagi 🔒
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      // ================== CONFIG & STATE ==================
+      const CORRECT_PIN = '1234';
+      let currentPin = '';
+      let isLockedOut = false;
+
+      // DOM Elements
+      const pinScreen = document.getElementById('pinScreen');
+      const giftScreen = document.getElementById('giftScreen');
+      const pinHearts = document.querySelectorAll('#pinHearts .pin-dot');
+      const keypadGrid = document.getElementById('keypadGrid');
+      const pinStatusText = document.getElementById('pinStatusText');
+      const catEyesNormal = document.getElementById('catEyesNormal');
+      const catEyesSad = document.getElementById('catEyesSad');
+      const catEyesHappy = document.getElementById('catEyesHappy');
+      const btnClear = document.getElementById('btnClear');
+      const btnBackspace = document.getElementById('btnBackspace');
+
+      const giftBoxStage = document.getElementById('giftBoxStage');
+      const greetingCardStage = document.getElementById('greetingCardStage');
+      const openGiftBtn = document.getElementById('openGiftBtn');
+      const giftLid = document.getElementById('giftLid');
+
+      const btnHug = document.getElementById('btnHug');
+      const btnConfetti = document.getElementById('btnConfetti');
+      const btnRelock = document.getElementById('btnRelock');
+      const toastMessage = document.getElementById('toastMessage');
+
+      // ================== TOAST NOTIFICATION ==================
+      let toastTimer = null;
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastMessage.classList.remove('opacity-0', '-translate-y-4');
+        toastMessage.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastMessage.classList.add('opacity-0', '-translate-y-4');
+          toastMessage.classList.remove('opacity-100', 'translate-y-0');
+        }, 2100);
+      }
+
+      // ================== CAT EXPRESSION HELPER ==================
+      function setCatMood(mood) {
+        catEyesNormal.classList.add('hidden');
+        catEyesSad.classList.add('hidden');
+        catEyesHappy.classList.add('hidden');
+        if (mood === 'sad') catEyesSad.classList.remove('hidden');
+        else if (mood === 'happy') catEyesHappy.classList.remove('hidden');
+        else catEyesNormal.classList.remove('hidden');
+      }
+
+      // ================== PIN LOGIC ==================
+      function updateHeartsUI() {
+        pinHearts.forEach((dot, idx) => {
+          if (idx < currentPin.length) {
+            dot.textContent = '💖';
+            dot.classList.add('scale-125');
+            dot.classList.remove('scale-100');
+          } else {
+            dot.textContent = '🤍';
+            dot.classList.remove('scale-125');
+            dot.classList.add('scale-100');
+          }
+        });
+      }
+
+      function handlePinInput(digit) {
+        if (isLockedOut || currentPin.length >= 4) return;
+        currentPin += digit;
+        updateHeartsUI();
+        setCatMood('normal');
+        pinStatusText.textContent = 'Masukkan 4 angka spesial kita ya~';
+
+        if (currentPin.length === 4) {
+          isLockedOut = true;
+          if (currentPin === CORRECT_PIN) {
+            // PIN Correct!
+            setCatMood('happy');
+            pinStatusText.textContent = 'Yeay! Bener sayang, buka kadonya yuk!';
+            setTimeout(() => {
+              pinScreen.classList.add('screen-hidden');
+              giftScreen.classList.remove('screen-hidden');
+              isLockedOut = false;
+            }, 650);
+          } else {
+            // PIN Wrong!
+            setCatMood('sad');
+            pinStatusText.textContent = 'Hayo salah! Masa lupa sih? Coba lagi ya 🥺';
+            keypadGrid.classList.remove('animate-shake');
+            void keypadGrid.offsetWidth; // trigger reflow
+            keypadGrid.classList.add('animate-shake');
 
             setTimeout(() => {
-                document.getElementById('intro').style.display = 'none';
-                const stage = document.getElementById('stage');
-                const polaroids = document.getElementById('polaroidLayer');
-                stage.style.display = 'block';
-                requestAnimationFrame(() => {
-                    stage.classList.add('show');
-                    polaroids.classList.add('show');
-                });
+              currentPin = '';
+              updateHeartsUI();
+              isLockedOut = false;
+            }, 750);
+          }
+        }
+      }
 
-                setInterval(() => {
-                    launchRocket(
-                        Math.random() * cw * 0.8 + cw * 0.1,
-                        Math.random() * ch * 0.4 + ch * 0.1,
-                        Math.random() > 0.7
-                    );
-                }, 1400);
-            }, 600);
+      // Keypad button listeners
+      document.querySelectorAll('[data-key]').forEach((btn) => {
+        btn.addEventListener('click', () => handlePinInput(btn.dataset.key));
+      });
+
+      btnClear.addEventListener('click', () => {
+        if (isLockedOut) return;
+        currentPin = '';
+        updateHeartsUI();
+        setCatMood('normal');
+        pinStatusText.textContent = 'Masukkan 4 angka spesial kita ya~';
+      });
+
+      btnBackspace.addEventListener('click', () => {
+        if (isLockedOut || currentPin.length === 0) return;
+        currentPin = currentPin.slice(0, -1);
+        updateHeartsUI();
+      });
+
+      // Keyboard support for PIN screen
+      window.addEventListener('keydown', (e) => {
+        if (pinScreen.classList.contains('screen-hidden')) return;
+        if (e.key >= '0' && e.key <= '9') handlePinInput(e.key);
+        if (e.key === 'Backspace') btnBackspace.click();
+        if (e.key === 'Escape') btnClear.click();
+      });
+
+      // ================== CONFETTI CANVAS ENGINE ==================
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      let confettiParticles = [];
+      let confettiAnimId = null;
+
+      const confettiColors = ['#FF8FAB', '#FB6F92', '#FFD166', '#B8E0D2', '#CDB4DB', '#FFB3C6', '#FFE5D9'];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function launchConfetti(count = 95) {
+        for (let i = 0; i < count; i++) {
+          const shapeRoll = Math.random();
+          const shape = shapeRoll < 0.3 ? 'heart' : shapeRoll < 0.55 ? 'star' : 'rect';
+          confettiParticles.push({
+            x: canvas.width * 0.5 + (Math.random() - 0.5) * 140,
+            y: canvas.height * 0.45 + (Math.random() - 0.5) * 40,
+            vx: (Math.random() - 0.5) * 12,
+            vy: -Math.random() * 11 - 4,
+            size: Math.random() * 8 + 6,
+            color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.22,
+            gravity: 0.22 + Math.random() * 0.1,
+            alpha: 1,
+            shape,
+          });
+        }
+        if (!confettiAnimId) animateConfetti();
+      }
+
+      function drawHeart(ctx, size) {
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(0, topCurveHeight);
+        ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+        ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.35, 0, size);
+        ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.35, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+        ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+        ctx.fill();
+      }
+
+      function drawStar(ctx, r) {
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          ctx.lineTo(Math.cos(((18 + i * 72) * Math.PI) / 180) * r, -Math.sin(((18 + i * 72) * Math.PI) / 180) * r);
+          ctx.lineTo(Math.cos(((54 + i * 72) * Math.PI) / 180) * (r * 0.45), -Math.sin(((54 + i * 72) * Math.PI) / 180) * (r * 0.45));
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiParticles = confettiParticles.filter((p) => p.alpha > 0.02 && p.y < canvas.height + 40);
+
+        for (const p of confettiParticles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.99;
+          p.rotation += p.vRot;
+          if (p.y > canvas.height * 0.72) p.alpha -= 0.018;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+
+          if (p.shape === 'heart') drawHeart(ctx, p.size * 1.1);
+          else if (p.shape === 'star') drawStar(ctx, p.size * 0.75);
+          else ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+
+          ctx.restore();
         }
 
-        // Lightbox foto
-        function openPhoto(el) {
-            const img = el.querySelector('img').src;
-            const cap = el.querySelector('.polaroid-caption').textContent;
-            document.getElementById('lbImg').src = img;
-            document.getElementById('lbCap').textContent = cap;
-            document.getElementById('lightbox').classList.add('open');
-            explode(cw / 2, ch / 2, '#ff4d6d', true);
+        if (confettiParticles.length > 0) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiAnimId = null;
         }
+      }
 
-        function closePhoto() {
-            document.getElementById('lightbox').classList.remove('open');
+      // ================== GIFT BOX OPEN INTERACTION ==================
+      let isGiftOpened = false;
+      openGiftBtn.addEventListener('click', () => {
+        if (isGiftOpened) return;
+        isGiftOpened = true;
+
+        openGiftBtn.classList.remove('gift-wiggle');
+        giftLid.classList.add('lid-open');
+        openGiftBtn.classList.add('box-open-out');
+
+        // Trigger celebratory confetti burst!
+        launchConfetti(110);
+        setTimeout(() => launchConfetti(50), 280);
+
+        // Reveal sweet greeting card
+        setTimeout(() => {
+          giftBoxStage.classList.add('hidden');
+          greetingCardStage.classList.remove('hidden');
+          greetingCardStage.classList.add('card-pop-in');
+        }, 720);
+      });
+
+      // ================== HUG & SURPRISE BUTTONS ==================
+      function spawnHugHearts() {
+        const emojis = ['🤗', '💖', '💕', '✨', '🌷', '🥰', '💗'];
+        for (let i = 0; i < 12; i++) {
+          const el = document.createElement('span');
+          el.className = 'hug-particle text-2xl sm:text-3xl';
+          el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          el.style.left = `${20 + Math.random() * 60}%`;
+          el.style.bottom = `${12 + Math.random() * 25}%`;
+          el.style.setProperty('--rot', `${(Math.random() - 0.5) * 45}deg`);
+          el.style.animationDelay = `${Math.random() * 0.3}s`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 2200);
         }
+      }
 
-        // Efek 3D tilt kartu
-        const card = document.getElementById('card');
-        document.addEventListener('pointermove', (e) => {
-            if (!started) return;
-            const x = (window.innerWidth / 2 - e.clientX) / 24;
-            const y = (window.innerHeight / 2 - e.clientY) / 24;
-            card.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
-        });
+      btnHug.addEventListener('click', () => {
+        spawnHugHearts();
+        showToast('Peluk virtual terkirim! Kangen banget ❤️');
+      });
 
-        // Canvas kembang api + bintang
-        const canvas = document.getElementById('canvas');
-        const ctx = canvas.getContext('2d');
-        let cw = canvas.width = window.innerWidth;
-        let ch = canvas.height = window.innerHeight;
-        window.addEventListener('resize', () => {
-            cw = canvas.width = window.innerWidth;
-            ch = canvas.height = window.innerHeight;
-        });
+      btnConfetti.addEventListener('click', () => {
+        launchConfetti(90);
+        showToast('Selamat Tahun Baru 2027, Sayang! 🎆🎉');
+      });
 
-        const colors = ['#ff4d6d', '#ffd166', '#ff8fab', '#c77dff', '#ffffff', '#00f5d4'];
-        const rockets = [];
-        const particles = [];
-        const stars = Array.from({ length: 85 }, () => ({
-            x: Math.random() * cw,
-            y: Math.random() * ch,
-            r: Math.random() * 1.4 + 0.3,
-            p: Math.random() * Math.PI * 2
-        }));
+      btnRelock.addEventListener('click', () => {
+        // Reset gift state cleanly
+        isGiftOpened = false;
+        currentPin = '';
+        updateHeartsUI();
+        setCatMood('normal');
+        pinStatusText.textContent = 'Masukkan 4 angka spesial kita ya~';
 
-        class Rocket {
-            constructor(tx, ty, isHeart = false) {
-                this.x = tx + (Math.random() - 0.5) * 60;
-                this.y = ch + 10;
-                this.tx = tx;
-                this.ty = ty;
-                this.isHeart = isHeart;
-                this.color = colors[Math.floor(Math.random() * colors.length)];
-                const dist = Math.hypot(this.tx - this.x, this.ty - this.y);
-                this.vx = ((this.tx - this.x) / dist) * 13;
-                this.vy = ((this.ty - this.y) / dist) * 13;
-                this.dead = false;
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                particles.push(new Particle(this.x, this.y, '#ffd166', 0, 0, 0.5, 0.05));
-                if (this.y <= this.ty) {
-                    this.dead = true;
-                    explode(this.x, this.y, this.color, this.isHeart);
-                }
-            }
-            draw() {
-                ctx.fillStyle = '#fff';
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
+        giftLid.classList.remove('lid-open');
+        openGiftBtn.classList.remove('box-open-out');
+        openGiftBtn.classList.add('gift-wiggle');
 
-        class Particle {
-            constructor(x, y, color, vx, vy, size = 2.2, decay = 0.014) {
-                this.x = x; this.y = y; this.color = color;
-                this.vx = vx; this.vy = vy;
-                this.size = size; this.alpha = 1; this.decay = decay;
-            }
-            update() {
-                this.vx *= 0.965;
-                this.vy = this.vy * 0.965 + 0.04;
-                this.x += this.vx;
-                this.y += this.vy;
-                this.alpha -= this.decay;
-            }
-            draw() {
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, this.alpha);
-                ctx.fillStyle = this.color;
-                ctx.shadowBlur = 12;
-                ctx.shadowColor = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-        }
+        greetingCardStage.classList.add('hidden');
+        greetingCardStage.classList.remove('card-pop-in');
+        giftBoxStage.classList.remove('hidden');
 
-        function explode(x, y, color, isHeart) {
-            const count = isHeart ? 52 : 44;
-            for (let i = 0; i < count; i++) {
-                const t = (Math.PI * 2 * i) / count;
-                if (isHeart) {
-                    const hx = 16 * Math.pow(Math.sin(t), 3);
-                    const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-                    particles.push(new Particle(x, y, '#ff4d6d', hx * 0.26, hy * 0.26, 2.5, 0.013));
-                } else {
-                    const spd = Math.random() * 5.8 + 1.4;
-                    particles.push(new Particle(x, y, color, Math.cos(t) * spd, Math.sin(t) * spd, 2.1, Math.random() * 0.012 + 0.011));
-                }
-            }
-        }
-
-        function launchRocket(x, y, isHeart = false) {
-            rockets.push(new Rocket(x, y, isHeart));
-        }
-
-        canvas.addEventListener('pointerdown', (e) => {
-            if (!started) return;
-            explode(e.clientX, e.clientY, colors[Math.floor(Math.random() * colors.length)], Math.random() > 0.4);
-        });
-
-        function animate() {
-            ctx.globalCompositeOperation = 'source-over';
-            ctx.fillStyle = 'rgba(6, 6, 11, 0.24)';
-            ctx.fillRect(0, 0, cw, ch);
-
-            const t = performance.now() * 0.002;
-            for (const s of stars) {
-                const a = 0.2 + 0.6 * Math.abs(Math.sin(t + s.p));
-                ctx.fillStyle = `rgba(255,255,255,${a})`;
-                ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            ctx.globalCompositeOperation = 'lighter';
-            for (let i = rockets.length - 1; i >= 0; i--) {
-                rockets[i].update();
-                rockets[i].draw();
-                if (rockets[i].dead) rockets.splice(i, 1);
-            }
-            for (let i = particles.length - 1; i >= 0; i--) {
-                particles[i].update();
-                particles[i].draw();
-                if (particles[i].alpha <= 0) particles.splice(i, 1);
-            }
-            requestAnimationFrame(animate);
-        }
-        animate();
-    </script>
+        giftScreen.classList.add('screen-hidden');
+        pinScreen.classList.remove('screen-hidden');
+      });
+    })();
+  </script>
 </body>
 </html>
