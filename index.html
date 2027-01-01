@@ -1,655 +1,1064 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Happy New Year Sayang ✨</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 ✨ — Cloud Gachapon</title>
+  <!-- Google Fonts: Quicksand & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --ice: #F8FBFF;
+      --sky-soft: #CFE8FF;
+      --sky-mid: #A8D4FF;
+      --sky-deep: #7BB8FA;
+      --sky-hover: #64A9F7;
+      --star-yellow: #FFE599;
+      --star-gold: #FFD166;
+      --lavender-soft: #E9E2FF;
+      --slate: #3B5578;
+      --slate-soft: #6C86A8;
+      --shadow-sky: rgba(123, 184, 250, 0.24);
+      --shadow-card: rgba(94, 148, 212, 0.16);
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
 
-        body {
-            background: #06060b;
-            color: #fff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            min-height: 100dvh;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            user-select: none;
-            perspective: 1200px;
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      color: var(--slate);
+      background:
+        radial-gradient(circle at 18% 12%, #FFFFFF 0%, transparent 45%),
+        radial-gradient(circle at 82% 18%, #FFE59955 0%, transparent 32%),
+        linear-gradient(180deg, #CFE8FF 0%, #E7F3FF 48%, #F8FBFF 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-        .bg-glow {
-            position: fixed;
-            inset: -30%;
-            z-index: 0;
-            background:
-                radial-gradient(circle at 20% 25%, rgba(255, 77, 109, 0.24), transparent 45%),
-                radial-gradient(circle at 80% 75%, rgba(255, 209, 102, 0.18), transparent 45%),
-                radial-gradient(circle at 50% 50%, rgba(114, 9, 183, 0.16), transparent 55%);
-            filter: blur(60px);
-            animation: drift 12s ease-in-out infinite alternate;
-            pointer-events: none;
-        }
+    /* ==================== BACKGROUND CLOUDS & SPARKLES ==================== */
+    .sky-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-        @keyframes drift {
-            0% { transform: scale(1) rotate(0deg); }
-            100% { transform: scale(1.15) rotate(8deg); }
-        }
+    .bg-cloud {
+      position: absolute;
+      opacity: 0.78;
+      animation: driftCloud linear infinite;
+    }
+    .cloud-1 { top: 8%; left: -180px; width: 170px; animation-duration: 38s; }
+    .cloud-2 { top: 24%; left: -220px; width: 210px; opacity: 0.58; animation-duration: 48s; animation-delay: -16s; }
+    .cloud-3 { bottom: 16%; left: -190px; width: 185px; opacity: 0.7; animation-duration: 42s; animation-delay: -8s; }
+    .cloud-4 { bottom: 5%; left: -150px; width: 145px; opacity: 0.5; animation-duration: 34s; animation-delay: -22s; }
 
-        canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            cursor: pointer;
-        }
+    @keyframes driftCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 420px)); }
+    }
 
-        /* ===== LAYAR PENDING (SEBELUM DIKLIK) ===== */
-        .intro {
-            position: relative;
-            z-index: 30;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 18px;
-            cursor: pointer;
-            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+    .bg-sparkle {
+      position: absolute;
+      color: var(--star-gold);
+      font-size: 16px;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.75); opacity: 0.35; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
 
-        .intro.hide {
-            opacity: 0;
-            transform: scale(1.4);
-            filter: blur(12px);
-            pointer-events: none;
-        }
+    /* ==================== CONFETTI CANVAS & TOAST ==================== */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
 
-        .orb-btn {
-            position: relative;
-            width: 112px;
-            height: 112px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #ff8fab, #ff4d6d 65%, #a4133c);
-            box-shadow: 0 0 40px rgba(255, 77, 109, 0.65), 0 0 90px rgba(255, 77, 109, 0.35), inset 0 2px 8px rgba(255, 255, 255, 0.6);
-            display: grid;
-            place-items: center;
-            font-size: 2.2rem;
-            animation: heartbeat 1.8s ease-in-out infinite;
-        }
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid var(--sky-soft);
+      color: var(--slate);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px var(--shadow-sky);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: all 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+      max-width: 92vw;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
-        .orb-ring {
-            position: absolute;
-            inset: -14px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(255, 143, 171, 0.5);
-            animation: ripple 2s ease-out infinite;
-        }
+    /* ==================== MAIN CARD SHELL ==================== */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-        .orb-ring:nth-child(2) { animation-delay: 0.7s; }
+    .card-screen {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border: 3px solid var(--white);
+      border-radius: 30px;
+      box-shadow:
+        0 20px 50px var(--shadow-card),
+        0 4px 0 rgba(168, 212, 255, 0.45);
+      padding: 26px 22px;
+      text-align: center;
+      position: relative;
+    }
 
-        @keyframes ripple {
-            0% { transform: scale(0.85); opacity: 0.9; }
-            100% { transform: scale(1.55); opacity: 0; }
-        }
+    .card-screen.hidden {
+      display: none;
+    }
 
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            14% { transform: scale(1.09); }
-            28% { transform: scale(1); }
-            42% { transform: scale(1.06); }
-            70% { transform: scale(1); }
-        }
+    .pop-in {
+      animation: softPopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes softPopIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(20px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
 
-        .intro span {
-            font-size: 0.85rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: rgba(255, 229, 236, 0.85);
-        }
+    /* Typography */
+    h1, h2, h3, .font-title {
+      font-family: 'Quicksand', sans-serif;
+      margin: 0;
+    }
 
-        /* ===== GALERI POLAROID KENANGAN ===== */
-        .polaroid-layer {
-            position: fixed;
-            inset: 0;
-            z-index: 4;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 1.2s ease;
-        }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ice);
+      border: 1.5px solid var(--sky-soft);
+      color: var(--slate);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(168, 212, 255, 0.25);
+    }
 
-        .polaroid-layer.show {
-            opacity: 1;
-        }
+    /* Compact Soft Buttons */
+    .btn {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
 
-        .polaroid {
-            position: absolute;
-            width: clamp(120px, 22vw, 175px);
-            background: #fff;
-            padding: 8px 8px 26px 8px;
-            border-radius: 4px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
-            pointer-events: auto;
-            cursor: pointer;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, z-index 0s;
-        }
+    .btn-sky {
+      background: linear-gradient(180deg, #8EC5FC 0%, var(--sky-deep) 100%);
+      color: var(--white);
+      box-shadow: 0 6px 18px rgba(123, 184, 250, 0.42), 0 3px 0 #5C9CE6;
+    }
+    .btn-sky:hover {
+      background: linear-gradient(180deg, #80BCFA 0%, var(--sky-hover) 100%);
+    }
 
-        .polaroid img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            border-radius: 2px;
-            display: block;
-            pointer-events: none;
-        }
+    .btn-star {
+      background: linear-gradient(180deg, #FFF0B3 0%, var(--star-yellow) 100%);
+      color: var(--slate);
+      box-shadow: 0 6px 16px rgba(255, 229, 153, 0.5), 0 3px 0 #EBCB6A;
+    }
 
-        .polaroid-caption {
-            font-family: 'Great Vibes', cursive;
-            color: #333;
-            font-size: 1.05rem;
-            text-align: center;
-            margin-top: 6px;
-            line-height: 1;
-        }
+    .btn-soft {
+      background: var(--ice);
+      color: var(--slate);
+      border: 2px solid var(--sky-soft);
+      box-shadow: 0 3px 0 var(--sky-soft);
+    }
 
-        .polaroid:hover {
-            transform: scale(1.12) rotate(0deg) !important;
-            box-shadow: 0 25px 60px rgba(255, 77, 109, 0.45);
-            z-index: 20;
-        }
+    .btn-ghost {
+      background: #F1F6FC;
+      color: var(--slate-soft);
+      border: 1.5px solid #DCE9F7;
+      font-size: 0.84rem;
+      padding: 9px 18px;
+      box-shadow: none;
+    }
 
-        /* Posisi masing-masing foto di desktop */
-        .p1 { top: 12%; left: 7%; transform: rotate(-11deg); animation: floatP1 5s ease-in-out infinite; }
-        .p2 { bottom: 12%; left: 10%; transform: rotate(8deg); animation: floatP2 6s ease-in-out infinite; }
-        .p3 { top: 16%; right: 7%; transform: rotate(10deg); animation: floatP3 5.5s ease-in-out infinite; }
+    .btn-link {
+      background: transparent;
+      border: none;
+      color: var(--slate-soft);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-link:hover {
+      color: var(--slate);
+      background: var(--ice);
+    }
 
-        @keyframes floatP1 {
-            0%, 100% { margin-top: 0; }
-            50% { margin-top: -12px; }
-        }
-        @keyframes floatP2 {
-            0%, 100% { margin-bottom: 0; }
-            50% { margin-bottom: 12px; }
-        }
-        @keyframes floatP3 {
-            0%, 100% { margin-top: 0; }
-            50% { margin-top: 10px; }
-        }
+    /* ==================== STAGE 1: CLOUD GACHAPON ==================== */
+    .gacha-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 6px 0 12px;
+    }
 
-        /* Responsive HP: letakkan foto rapi di atas dan bawah kartu */
-        @media (max-width: 768px) {
-            .polaroid { width: 105px; padding: 5px 5px 18px 5px; }
-            .polaroid-caption { font-size: 0.85rem; margin-top: 4px; }
-            .p1 { top: 5%; left: 6%; transform: rotate(-9deg); }
-            .p2 { bottom: 5%; left: 10%; transform: rotate(7deg); }
-            .p3 { top: 6%; right: 6%; transform: rotate(8deg); }
-        }
+    .gacha-svg {
+      width: 245px;
+      height: 240px;
+      overflow: visible;
+    }
 
-        /* ===== KARTU UTAMA (3D) ===== */
-        .stage {
-            position: relative;
-            z-index: 10;
-            width: min(90vw, 430px);
-            display: none;
-            opacity: 0;
-            transform: scale(0.8) translateY(30px);
-            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: auto;
-        }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-gentle {
+      animation: floatGentle 3.2s ease-in-out infinite;
+    }
 
-        .stage.show {
-            display: block;
-            opacity: 1;
-            transform: scale(1) translateY(0);
-        }
+    @keyframes spinDial {
+      0% { transform: rotate(0deg); }
+      75% { transform: rotate(380deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .spinning #gachaDial {
+      transform-origin: 120px 172px;
+      animation: spinDial 0.85s cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
+    }
 
-        .card {
-            position: relative;
-            padding: 36px 24px;
-            border-radius: 30px;
-            text-align: center;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-            transform-style: preserve-3d;
-            transition: transform 0.15s ease-out;
-        }
+    @keyframes shakeBalls1 {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-7px, -14px); }
+      50% { transform: translate(7px, -8px); }
+      75% { transform: translate(-5px, -16px); }
+    }
+    @keyframes shakeBalls2 {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(8px, -16px); }
+      55% { transform: translate(-7px, -10px); }
+      80% { transform: translate(5px, -14px); }
+    }
+    .shaking .balls-a { animation: shakeBalls1 0.85s ease-in-out; }
+    .shaking .balls-b { animation: shakeBalls2 0.85s ease-in-out; }
 
-        .card-year {
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 6px;
-            color: #ffd166;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-            transform: translateZ(20px);
-        }
+    /* Dropped glowing capsule inside Stage 1 */
+    .dispensed-capsule {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .dispensed-capsule.drop {
+      animation: capsuleDrop 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes capsuleDrop {
+      0% { opacity: 0; transform: translate(-50%, -24px) scale(0.3) rotate(-18deg); }
+      45% { opacity: 1; transform: translate(-50%, 10px) scale(1.05) rotate(8deg); }
+      75% { transform: translate(-50%, -10px) scale(1.12) rotate(-4deg); }
+      100% { opacity: 1; transform: translate(-50%, -2px) scale(1.2) rotate(0deg); }
+    }
 
-        h1 {
-            font-family: 'Great Vibes', cursive;
-            font-size: clamp(2.5rem, 8.5vw, 3.6rem);
-            font-weight: 400;
-            line-height: 1.15;
-            background: linear-gradient(90deg, #fff, #ffc2d1, #ffd166, #fff);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: shine 4s linear infinite;
-            filter: drop-shadow(0 0 22px rgba(255, 117, 143, 0.45));
-            margin-bottom: 24px;
-            transform: translateZ(45px);
-        }
+    /* ==================== STAGE 2: OPEN CAPSULE ==================== */
+    .capsule-hero-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease;
+    }
+    .capsule-hero-btn:hover {
+      transform: scale(1.05);
+    }
 
-        @keyframes shine {
-            to { background-position: 200% center; }
-        }
+    @keyframes capsuleBounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      40% { transform: translateY(-16px) scale(0.96, 1.05); }
+      70% { transform: translateY(0) scale(1.05, 0.94); }
+    }
+    .capsule-bounce {
+      animation: capsuleBounce 2s ease-in-out infinite;
+    }
 
-        .countdown {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin-bottom: 20px;
-            transform: translateZ(35px);
-        }
+    .cap-opening #capTop {
+      animation: capTopFly 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .cap-opening #capBottom {
+      animation: capBottomDrop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes capTopFly {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(24px, -65px) rotate(28deg); opacity: 0; }
+    }
+    @keyframes capBottomDrop {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-10px, 45px) rotate(-14deg); opacity: 0; }
+    }
 
-        .time-box {
-            background: rgba(0, 0, 0, 0.38);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 16px;
-            padding: 12px 4px;
-        }
+    /* ==================== STAGE 3: QUESTION ==================== */
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.12); }
+    }
+    .eye-blink {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: blinkEyes 3.4s infinite;
+    }
 
-        .time-val {
-            font-size: clamp(1.35rem, 5vw, 2rem);
-            font-weight: 800;
-            font-variant-numeric: tabular-nums;
-            color: #fff;
-            line-height: 1.1;
-            transition: transform 0.2s ease;
-        }
+    .choices-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+    .choices-stack .btn-sky,
+    .choices-stack .btn-star {
+      width: 100%;
+    }
+    #btnNo {
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
 
-        .time-val.pop {
-            transform: scale(1.2);
-            color: #ffd166;
-        }
+    /* ==================== STAGE 4: GREETING CARD & VOUCHERS ==================== */
+    .scrapbook-letter {
+      background: var(--ice);
+      border: 2px dashed var(--sky-mid);
+      border-radius: 22px;
+      padding: 18px 16px;
+      text-align: left;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      font-weight: 700;
+      color: var(--slate);
+      position: relative;
+      margin: 14px 0 18px;
+    }
+    .scrapbook-letter p {
+      margin: 0 0 10px;
+    }
+    .scrapbook-letter p:last-child {
+      margin-bottom: 0;
+    }
+    .letter-sticker {
+      position: absolute;
+      font-size: 1.2rem;
+      pointer-events: none;
+    }
 
-        .time-label {
-            font-size: 0.6rem;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: rgba(255, 255, 255, 0.55);
-            margin-top: 4px;
-        }
+    .voucher-heading {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--slate);
+      text-align: left;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        .celebrate-badge {
-            display: none;
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.7rem;
-            color: #ffd166;
-            margin-bottom: 18px;
-            transform: translateZ(35px);
-        }
+    .voucher-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 18px;
+    }
 
-        .hint {
-            font-size: 0.7rem;
-            letter-spacing: 1.5px;
-            color: rgba(255, 255, 255, 0.45);
-            text-transform: uppercase;
-            transform: translateZ(15px);
-        }
+    .voucher-ticket {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 18px;
+      background: var(--white);
+      border: 2px solid var(--sky-soft);
+      box-shadow: 0 4px 12px rgba(168, 212, 255, 0.2);
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--slate);
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .voucher-ticket:hover {
+      transform: translateY(-2px);
+      border-color: var(--sky-deep);
+    }
+    .voucher-ticket.claimed {
+      background: #EEF6FF;
+      border-color: var(--sky-deep);
+    }
+    .voucher-status {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--star-yellow);
+      color: var(--slate);
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .voucher-ticket.claimed .voucher-status {
+      background: var(--sky-deep);
+      color: var(--white);
+    }
 
-        /* ===== LIGHTBOX FOTO ===== */
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(10px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            gap: 14px;
-            padding: 20px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .action-row .btn {
+      flex: 1;
+      min-width: 145px;
+      font-size: 0.86rem;
+      padding: 11px 14px;
+    }
 
-        .lightbox.open {
-            display: flex;
-            opacity: 1;
-        }
+    /* Floating emoji particles */
+    .float-emoji {
+      position: fixed;
+      pointer-events: none;
+      z-index: 55;
+      animation: floatUpFade 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes floatUpFade {
+      0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 0; }
+      18% { opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.3) rotate(var(--rot, 14deg)); opacity: 0; }
+    }
 
-        .lightbox img {
-            max-width: min(90vw, 420px);
-            max-height: 70dvh;
-            border-radius: 12px;
-            border: 6px solid #fff;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
-            object-fit: cover;
-        }
-
-        .lightbox p {
-            font-family: 'Great Vibes', cursive;
-            font-size: 2rem;
-            color: #ffc2d1;
-        }
-
-        .lightbox small {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.75rem;
-            letter-spacing: 1px;
-        }
-    </style>
+    @media (max-width: 400px) {
+      .card-screen {
+        padding: 22px 16px;
+        border-radius: 26px;
+      }
+      .gacha-svg {
+        width: 220px;
+        height: 218px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="bg-glow"></div>
-    <canvas id="canvas"></canvas>
+  <!-- Animated Sky Background Layer -->
+  <div class="sky-layer" aria-hidden="true">
+    <!-- Floating Soft Clouds -->
+    <svg class="bg-cloud cloud-1" viewBox="0 0 180 80" fill="none">
+      <path d="M25 65h130a22 22 0 0 0 0-44 30 30 0 0 0-56-10A26 26 0 0 0 46 28a20 20 0 0 0-21 37Z" fill="#FFFFFF"/>
+    </svg>
+    <svg class="bg-cloud cloud-2" viewBox="0 0 180 80" fill="none">
+      <path d="M25 65h130a22 22 0 0 0 0-44 30 30 0 0 0-56-10A26 26 0 0 0 46 28a20 20 0 0 0-21 37Z" fill="#FFFFFF"/>
+    </svg>
+    <svg class="bg-cloud cloud-3" viewBox="0 0 180 80" fill="none">
+      <path d="M25 65h130a22 22 0 0 0 0-44 30 30 0 0 0-56-10A26 26 0 0 0 46 28a20 20 0 0 0-21 37Z" fill="#FFFFFF"/>
+    </svg>
+    <svg class="bg-cloud cloud-4" viewBox="0 0 180 80" fill="none">
+      <path d="M25 65h130a22 22 0 0 0 0-44 30 30 0 0 0-56-10A26 26 0 0 0 46 28a20 20 0 0 0-21 37Z" fill="#FFFFFF"/>
+    </svg>
 
-    <!-- Pending Screen -->
-    <div class="intro" id="intro" onclick="startShow()">
-        <div class="orb-btn">
-            <div class="orb-ring"></div>
-            <div class="orb-ring"></div>
-            ❤️
+    <!-- Twinkling Stars -->
+    <span class="bg-sparkle" style="top: 12%; left: 16%; animation-delay: 0s;">✦</span>
+    <span class="bg-sparkle" style="top: 22%; right: 14%; animation-delay: 0.9s; font-size: 13px;">✧</span>
+    <span class="bg-sparkle" style="bottom: 24%; left: 10%; animation-delay: 1.5s; font-size: 14px;">✦</span>
+    <span class="bg-sparkle" style="bottom: 14%; right: 18%; animation-delay: 0.4s;">✦</span>
+    <span class="bg-sparkle" style="top: 48%; right: 7%; animation-delay: 1.2s; font-size: 12px;">✧</span>
+    <span class="bg-sparkle" style="top: 62%; left: 6%; animation-delay: 2s; font-size: 11px;">✦</span>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Toast Notification (No alert()) -->
+  <div id="toast" class="toast">Yay! ✨</div>
+
+  <main class="app-shell">
+    <!-- ==================== TAHAP 1: CLOUD GACHAPON ==================== -->
+    <section id="stage1Gacha" class="card-screen pop-in">
+      <div class="pill-badge"><span>☁️</span><span>✨</span></div>
+      <h1 style="font-size: 1.58rem; color: var(--slate); margin-bottom: 4px;">
+        Happy New Year 2027 ✨
+      </h1>
+      <p style="font-size: 0.9rem; color: var(--slate-soft); font-weight: 700; margin: 0 0 6px;">
+        Putar mesin awan ini untuk kejutan kecilmu
+      </p>
+
+      <!-- SVG Cloud Gachapon Machine -->
+      <div id="gachaWrap" class="gacha-wrap">
+        <svg class="gacha-svg" viewBox="0 0 240 236" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft Base Clouds -->
+          <path d="M40 218h160a18 18 0 0 0 0-36 26 26 0 0 0-48-8 24 24 0 0 0-44 6 20 20 0 0 0-68 18 18 18 0 0 0 0 20Z" fill="#FFFFFF" stroke="#CFE8FF" stroke-width="3" />
+
+          <!-- Machine Body -->
+          <rect x="64" y="132" width="112" height="82" rx="22" fill="#A8D4FF" stroke="#3B5578" stroke-width="3.5" />
+          <rect x="76" y="143" width="88" height="44" rx="14" fill="#FFFFFF" stroke="#3B5578" stroke-width="2.5" />
+
+          <!-- Dispenser Slot -->
+          <rect x="94" y="193" width="52" height="17" rx="8" fill="#3B5578" opacity="0.22" />
+          <rect x="98" y="195" width="44" height="13" rx="6" fill="#3B5578" opacity="0.72" />
+
+          <!-- Turn Dial -->
+          <g id="gachaDial">
+            <circle cx="120" cy="172" r="16" fill="#F8FBFF" stroke="#3B5578" stroke-width="3" />
+            <rect x="107" y="167.5" width="26" height="9" rx="4.5" fill="#FFE599" stroke="#3B5578" stroke-width="2.5" />
+          </g>
+
+          <!-- Glass Dome -->
+          <circle cx="120" cy="84" r="64" fill="#F8FBFF" stroke="#3B5578" stroke-width="3.5" />
+
+          <!-- Pastel Balls Inside Glass Dome -->
+          <g class="balls-a">
+            <circle cx="88" cy="108" r="14.5" fill="#CFE8FF" stroke="#3B5578" stroke-width="2.5" />
+            <path d="M73.5 108 A14.5 14.5 0 0 0 102.5 108 Z" fill="#FFFFFF" />
+
+            <circle cx="120" cy="86" r="15" fill="#FFE599" stroke="#3B5578" stroke-width="2.5" />
+            <path d="M105 86 A15 15 0 0 0 135 86 Z" fill="#FFFFFF" />
+
+            <circle cx="152" cy="106" r="14" fill="#E9E2FF" stroke="#3B5578" stroke-width="2.5" />
+            <path d="M138 106 A14 14 0 0 0 166 106 Z" fill="#FFFFFF" />
+          </g>
+          <g class="balls-b">
+            <circle cx="102" cy="122" r="14" fill="#FFFFFF" stroke="#3B5578" stroke-width="2.5" />
+            <path d="M88 122 A14 14 0 0 0 116 122 Z" fill="#A8D4FF" />
+
+            <circle cx="136" cy="120" r="14.5" fill="#A8D4FF" stroke="#3B5578" stroke-width="2.5" />
+            <path d="M121.5 120 A14.5 14.5 0 0 0 150.5 120 Z" fill="#FFFFFF" />
+
+            <circle cx="138" cy="64" r="12.5" fill="#CFE8FF" stroke="#3B5578" stroke-width="2.5" />
+          </g>
+
+          <!-- Dome Reflection -->
+          <path d="M78 52 Q96 34 118 34" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.9" />
+          <circle cx="72" cy="64" r="4" fill="#FFFFFF" />
+
+          <!-- Dome Top Cap -->
+          <rect x="94" y="14" width="52" height="14" rx="7" fill="#FFE599" stroke="#3B5578" stroke-width="3" />
+          <text x="112" y="10" font-size="14">✦</text>
+        </svg>
+
+        <!-- Glowing Star Capsule Popping Out -->
+        <div id="dispensedCapsule" class="dispensed-capsule">
+          <svg width="68" height="68" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="34" fill="#FFE599" opacity="0.35" />
+            <circle cx="40" cy="40" r="28" fill="#A8D4FF" stroke="#3B5578" stroke-width="3.5" />
+            <path d="M12 40 A28 28 0 0 0 68 40 Z" fill="#FFFFFF" stroke="#3B5578" stroke-width="3.5" />
+            <text x="27" y="47" font-size="22">⭐</text>
+          </svg>
         </div>
-        <span>Tap to Open</span>
-    </div>
+      </div>
 
-    <!-- Galeri Foto Polaroid (Ganti src dengan foto kalian sendiri!) -->
-    <div class="polaroid-layer" id="polaroidLayer">
-        <div class="polaroid p1" onclick="openPhoto(this)">
-            <img src="src/assets/foto-1.jpeg">
-            <div class="polaroid-caption">Me</div>
+      <p id="gachaStatus" style="font-size: 0.84rem; font-weight: 700; color: var(--slate-soft); min-height: 20px; margin: 0 0 14px;">
+        Ada 1 kapsul bintang spesial menunggumu~
+      </p>
+
+      <button id="btnSpin" type="button" class="btn btn-sky" style="width: 100%; max-width: 240px;">
+        Putar Tuas ☁️
+      </button>
+    </section>
+
+    <!-- ==================== TAHAP 2: BUKA KAPSUL ==================== -->
+    <section id="stage2Capsule" class="card-screen hidden">
+      <div class="pill-badge"><span>⭐</span> Kapsul Bintang Didapat! <span>☁️</span></div>
+      <h2 style="font-size: 1.4rem; color: var(--slate); margin-bottom: 6px;">
+        Wah, ada kapsul berkilau!
+      </h2>
+      <p style="font-size: 0.88rem; color: var(--slate-soft); font-weight: 700; margin: 0 0 18px;">
+        Klik kapsul di atas awan ini buat membukanya ya
+      </p>
+
+      <button id="btnOpenCapsule" type="button" class="capsule-hero-btn" aria-label="Buka Kapsul Bintang">
+        <div class="capsule-bounce" style="position: relative;">
+          <svg id="heroCapsuleSvg" width="150" height="145" viewBox="0 0 160 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Glow Aura -->
+            <circle cx="80" cy="68" r="56" fill="#FFE599" opacity="0.28" />
+            <!-- Star Sparkles -->
+            <text x="16" y="34" font-size="18" fill="#FFD166">✦</text>
+            <text x="130" y="30" font-size="15" fill="#FFD166">✧</text>
+            <text x="128" y="96" font-size="16" fill="#7BB8FA">✦</text>
+
+            <!-- Capsule Top Half -->
+            <g id="capTop">
+              <path d="M36 68 A44 44 0 0 1 124 68 Z" fill="#A8D4FF" stroke="#3B5578" stroke-width="4" stroke-linejoin="round" />
+              <path d="M52 50 Q66 36 86 36" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.85" />
+            </g>
+
+            <!-- Capsule Bottom Half -->
+            <g id="capBottom">
+              <path d="M36 68 A44 44 0 0 0 124 68 Z" fill="#FFFFFF" stroke="#3B5578" stroke-width="4" stroke-linejoin="round" />
+              <circle cx="80" cy="68" r="10" fill="#FFE599" stroke="#3B5578" stroke-width="3.5" />
+            </g>
+
+            <!-- Cloud Base -->
+            <path d="M24 136h112a16 16 0 0 0 0-32 22 22 0 0 0-40-8 20 20 0 0 0-36 6 16 16 0 0 0-36 16 16 16 0 0 0 0 18Z" fill="#FFFFFF" stroke="#CFE8FF" stroke-width="3.5" />
+          </svg>
         </div>
-        <div class="polaroid p2" onclick="openPhoto(this)">
-            <img src="src/assets/foto-2.jpeg">
-            <div class="polaroid-caption">Me</div>
-        </div>
-        <div class="polaroid p3" onclick="openPhoto(this)">
-            <img src="src/assets/foto-3.jpeg">
-            <div class="polaroid-caption">Me</div>
-        </div>
-    </div>
+        <span class="btn btn-star" style="padding: 9px 20px; font-size: 0.88rem;">
+          Buka Kapsul ✨
+        </span>
+      </button>
+    </section>
 
-    <!-- Main Interactive Card -->
-    <div class="stage" id="stage">
-        <div class="card" id="card">
-            <div class="card-year">✨ 2027 ✨</div>
-            <h1>Happy New Year<br>Sayang</h1>
+    <!-- ==================== TAHAP 3: PERTANYAAN INTERAKTIF ==================== -->
+    <section id="stage3Question" class="card-screen hidden">
+      <div class="pill-badge"><span>💭</span> Pertanyaan Kecil <span>🤍</span></div>
 
-            <div class="countdown" id="countdown">
-                <div class="time-box">
-                    <div class="time-val" id="days">00</div>
-                    <div class="time-label">Hari</div>
-                </div>
-                <div class="time-box">
-                    <div class="time-val" id="hours">00</div>
-                    <div class="time-label">Jam</div>
-                </div>
-                <div class="time-box">
-                    <div class="time-val" id="mins">00</div>
-                    <div class="time-label">Menit</div>
-                </div>
-                <div class="time-box">
-                    <div class="time-val" id="secs">00</div>
-                    <div class="time-label">Detik</div>
-                </div>
-            </div>
+      <!-- Cute Cloud Bunny Mascot SVG -->
+      <div class="float-gentle" style="margin: 2px 0 8px;">
+        <svg viewBox="0 0 160 132" style="width: 126px; height: 106px;" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bunny Ears -->
+          <ellipse cx="56" cy="36" rx="13" ry="26" transform="rotate(-12 56 36)" fill="#FFFFFF" stroke="#3B5578" stroke-width="3.5" />
+          <ellipse cx="56" cy="38" rx="6.5" ry="17" transform="rotate(-12 56 38)" fill="#CFE8FF" />
+          <ellipse cx="104" cy="36" rx="13" ry="26" transform="rotate(12 104 36)" fill="#FFFFFF" stroke="#3B5578" stroke-width="3.5" />
+          <ellipse cx="104" cy="38" rx="6.5" ry="17" transform="rotate(12 104 38)" fill="#CFE8FF" />
+          <!-- Fluffy Head -->
+          <ellipse cx="80" cy="82" rx="48" ry="39" fill="#FFFFFF" stroke="#3B5578" stroke-width="3.5" />
+          <!-- Soft Cheeks -->
+          <ellipse cx="49" cy="89" rx="8.5" ry="5" fill="#CFE8FF" opacity="0.8" />
+          <ellipse cx="111" cy="89" rx="8.5" ry="5" fill="#CFE8FF" opacity="0.8" />
+          <!-- Sparkly Eyes -->
+          <g class="eye-blink">
+            <circle cx="60" cy="78" r="6.5" fill="#3B5578" />
+            <circle cx="58" cy="75.5" r="2.4" fill="#FFFFFF" />
+            <circle cx="100" cy="78" r="6.5" fill="#3B5578" />
+            <circle cx="98" cy="75.5" r="2.4" fill="#FFFFFF" />
+          </g>
+          <!-- Little Nose & Mouth -->
+          <ellipse cx="80" cy="84" rx="3.5" ry="2.5" fill="#A8D4FF" />
+          <path d="M74 89 Q80 94 86 89" stroke="#3B5578" stroke-width="2.8" stroke-linecap="round" fill="none" />
+          <!-- Little Star Floating -->
+          <text x="126" y="42" font-size="18" fill="#FFD166">✦</text>
+        </svg>
+      </div>
 
-            <div class="celebrate-badge" id="celebrate">Selamat Datang 2027 🥂</div>
-            <div class="hint">Sentuh layar atau klik foto</div>
-        </div>
-    </div>
+      <h2 style="font-size: 1.38rem; color: var(--slate); margin-bottom: 6px;">
+        Kamu sayang aku ngga? 🥺
+      </h2>
+      <p id="teaseText" style="font-size: 0.85rem; color: var(--slate-soft); font-weight: 700; min-height: 20px; margin: 0 0 18px;">
+        Jawab yang jujur yaa sebelum buka suratnya~
+      </p>
 
-    <!-- Lightbox saat foto diklik -->
-    <div class="lightbox" id="lightbox" onclick="closePhoto()">
-        <img id="lbImg" src="" alt="Preview">
-        <p id="lbCap"></p>
-        <small>(Ketuk di mana saja untuk menutup)</small>
-    </div>
+      <div class="choices-stack">
+        <button id="btnYes1" type="button" class="btn btn-sky">
+          Of course! 🤍
+        </button>
+        <button id="btnYes2" type="button" class="btn btn-star">
+          Sayang banget! ✨
+        </button>
+        <button id="btnNo" type="button" class="btn btn-ghost">
+          Ngga deh 😜
+        </button>
+      </div>
+    </section>
 
-    <script>
-        let started = false;
-        let lastSec = -1;
+    <!-- ==================== TAHAP 4: KARTU UCAPAN & VOUCHER ==================== -->
+    <section id="stage4Card" class="card-screen hidden">
+      <div class="pill-badge"><span>☁️</span> Tahun Baru 2027 <span>✨</span></div>
+      <h2 style="font-size: 1.52rem; color: var(--slate); margin-bottom: 2px;">
+        Selamat Tahun Baru 2027, Sayang! 🤍
+      </h2>
 
-        // Countdown ke 1 Januari 2027
-        const targetTime = new Date('January 1, 2027 00:00:00').getTime();
-        let celebrated = false;
-        function updateTimer() {
-            const diff = targetTime - Date.now();
-            if (diff <= 0) {
-                document.getElementById('countdown').style.display = 'none';
-                document.getElementById('celebrate').style.display = 'block';
+      <!-- Scrapbook Cloud Letter -->
+      <div class="scrapbook-letter">
+        <span class="letter-sticker" style="top: -12px; right: 12px;">☁️</span>
+        <span class="letter-sticker" style="bottom: -10px; left: 10px;">⭐</span>
+        <p>
+          Makasih banyak ya udah nemenin aku melewati tahun 2026 dengan tenang, hangat, dan penuh tawa. Kamu selalu jadi tempat pulang paling nyaman buat aku. 🌷
+        </p>
+        <p>
+          Di tahun 2027 ini, semoga kita selalu diberi kesehatan, makin saling sayang, makin kompak, dan semua mimpi yang kamu kejar satu per satu bisa terwujud yaa.
+        </p>
+        <p>
+          Jangan lupa istirahat yang cukup dan makan teratur. <strong>I love you so much! 🤍✨</strong>
+        </p>
+      </div>
 
-        // Ledakan kembang api besar otomatis sekali saat 00:00
-        if (!celebrated) {
-            celebrated = true;
-            for (let i = 0; i < 8; i++) {
-                setTimeout(() => {
-                    launchRocket(
-                        Math.random() * cw * 0.8 + cw * 0.1,
-                        Math.random() * ch * 0.4 + ch * 0.1,
-                        i % 2 === 0 // selang-seling bentuk hati
-                    );
-                }, i * 250);
-            }
+      <!-- Mini Action Buttons -->
+      <div class="action-row">
+        <button id="btnSparkle" type="button" class="btn btn-star">
+          Putar Bintang Lagi ✨
+        </button>
+        <button id="btnHug" type="button" class="btn btn-sky">
+          Kirim Peluk Hangat 🫂
+        </button>
+      </div>
+
+      <!-- Bonus: 3 Voucher Kecil 2027 -->
+      <h3 class="voucher-heading">
+        <span>🎟️</span> Bonus: Voucher Kecil 2027
+      </h3>
+      <div class="voucher-list">
+        <button type="button" class="voucher-ticket" data-label="Traktir Makan Favorit">
+          <span>1. Traktir Makan Favorit 🍜</span>
+          <span class="voucher-status">Klaim</span>
+        </button>
+        <button type="button" class="voucher-ticket" data-label="Quality Time Tanpa HP">
+          <span>2. Quality Time Tanpa HP ☁️</span>
+          <span class="voucher-status">Klaim</span>
+        </button>
+        <button type="button" class="voucher-ticket" data-label="Peluk & Pijat Bebas Kapan Aja">
+          <span>3. Peluk &amp; Pijat Bebas Kapan Aja 🤗</span>
+          <span class="voucher-status">Klaim</span>
+        </button>
+      </div>
+
+      <button id="btnReplay" type="button" class="btn-link">
+        ↻ Main Lagi dari Awal
+      </button>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // ================== ELEMENTS ==================
+      const stage1 = document.getElementById('stage1Gacha');
+      const stage2 = document.getElementById('stage2Capsule');
+      const stage3 = document.getElementById('stage3Question');
+      const stage4 = document.getElementById('stage4Card');
+
+      const gachaWrap = document.getElementById('gachaWrap');
+      const dispensedCapsule = document.getElementById('dispensedCapsule');
+      const gachaStatus = document.getElementById('gachaStatus');
+      const btnSpin = document.getElementById('btnSpin');
+
+      const btnOpenCapsule = document.getElementById('btnOpenCapsule');
+      const heroCapsuleSvg = document.getElementById('heroCapsuleSvg');
+
+      const btnYes1 = document.getElementById('btnYes1');
+      const btnYes2 = document.getElementById('btnYes2');
+      const btnNo = document.getElementById('btnNo');
+      const teaseText = document.getElementById('teaseText');
+
+      const btnSparkle = document.getElementById('btnSparkle');
+      const btnHug = document.getElementById('btnHug');
+      const btnReplay = document.getElementById('btnReplay');
+      const voucherTickets = document.querySelectorAll('.voucher-ticket');
+      const toast = document.getElementById('toast');
+
+      // ================== TOAST ==================
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2100);
+      }
+
+      // ================== CONFETTI CANVAS (Stars & Hearts) ==================
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      let confetti = [];
+      let rafId = null;
+      const colors = ['#A8D4FF', '#7BB8FA', '#FFE599', '#FFD166', '#E9E2FF', '#FFFFFF', '#CFE8FF'];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function drawStar(c, r) {
+        c.beginPath();
+        for (let i = 0; i < 5; i++) {
+          c.lineTo(Math.cos(((18 + i * 72) * Math.PI) / 180) * r, -Math.sin(((18 + i * 72) * Math.PI) / 180) * r);
+          c.lineTo(Math.cos(((54 + i * 72) * Math.PI) / 180) * (r * 0.45), -Math.sin(((54 + i * 72) * Math.PI) / 180) * (r * 0.45));
         }
-        return;
-    }
-            const d = Math.floor(diff / 86400000);
-            const h = Math.floor((diff % 86400000) / 3600000);
-            const m = Math.floor((diff % 3600000) / 60000);
-            const s = Math.floor((diff % 60000) / 1000);
+        c.closePath();
+        c.fill();
+      }
 
-            document.getElementById('days').textContent = String(d).padStart(2, '0');
-            document.getElementById('hours').textContent = String(h).padStart(2, '0');
-            document.getElementById('mins').textContent = String(m).padStart(2, '0');
+      function drawHeart(c, s) {
+        c.beginPath();
+        const t = s * 0.3;
+        c.moveTo(0, t);
+        c.bezierCurveTo(0, 0, -s / 2, 0, -s / 2, t);
+        c.bezierCurveTo(-s / 2, (s + t) / 2, 0, (s + t) / 1.35, 0, s);
+        c.bezierCurveTo(0, (s + t) / 1.35, s / 2, (s + t) / 2, s / 2, t);
+        c.bezierCurveTo(s / 2, 0, 0, 0, 0, t);
+        c.fill();
+      }
 
-            const secEl = document.getElementById('secs');
-            secEl.textContent = String(s).padStart(2, '0');
-            if (s !== lastSec) {
-                lastSec = s;
-                secEl.classList.add('pop');
-                setTimeout(() => secEl.classList.remove('pop'), 180);
-            }
+      function launchConfetti(count = 95) {
+        for (let i = 0; i < count; i++) {
+          const roll = Math.random();
+          confetti.push({
+            x: canvas.width * 0.5 + (Math.random() - 0.5) * 160,
+            y: canvas.height * 0.42 + (Math.random() - 0.5) * 40,
+            vx: (Math.random() - 0.5) * 11,
+            vy: -Math.random() * 10 - 4,
+            size: Math.random() * 7 + 6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            gravity: 0.2 + Math.random() * 0.08,
+            alpha: 1,
+            shape: roll < 0.4 ? 'star' : roll < 0.72 ? 'heart' : 'rect',
+          });
         }
-        setInterval(updateTimer, 250);
-        updateTimer();
+        if (!rafId) animateConfetti();
+      }
 
-        // Mulai pertunjukan
-        function startShow() {
-            if (started) return;
-            started = true;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confetti = confetti.filter((p) => p.alpha > 0.02 && p.y < canvas.height + 40);
 
-            document.getElementById('intro').classList.add('hide');
-            launchRocket(cw * 0.5, ch * 0.25, true);
-            setTimeout(() => launchRocket(cw * 0.22, ch * 0.35), 250);
-            setTimeout(() => launchRocket(cw * 0.78, ch * 0.32), 450);
+        for (const p of confetti) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.rot += p.vRot;
+          if (p.y > canvas.height * 0.72) p.alpha -= 0.018;
 
-            setTimeout(() => {
-                document.getElementById('intro').style.display = 'none';
-                const stage = document.getElementById('stage');
-                const polaroids = document.getElementById('polaroidLayer');
-                stage.style.display = 'block';
-                requestAnimationFrame(() => {
-                    stage.classList.add('show');
-                    polaroids.classList.add('show');
-                });
-
-                setInterval(() => {
-                    launchRocket(
-                        Math.random() * cw * 0.8 + cw * 0.1,
-                        Math.random() * ch * 0.4 + ch * 0.1,
-                        Math.random() > 0.7
-                    );
-                }, 1400);
-            }, 600);
-        }
-
-        // Lightbox foto
-        function openPhoto(el) {
-            const img = el.querySelector('img').src;
-            const cap = el.querySelector('.polaroid-caption').textContent;
-            document.getElementById('lbImg').src = img;
-            document.getElementById('lbCap').textContent = cap;
-            document.getElementById('lightbox').classList.add('open');
-            explode(cw / 2, ch / 2, '#ff4d6d', true);
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          if (p.shape === 'star') drawStar(ctx, p.size * 0.85);
+          else if (p.shape === 'heart') drawHeart(ctx, p.size * 1.1);
+          else ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+          ctx.restore();
         }
 
-        function closePhoto() {
-            document.getElementById('lightbox').classList.remove('open');
+        if (confetti.length > 0) rafId = requestAnimationFrame(animateConfetti);
+        else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          rafId = null;
         }
+      }
 
-        // Efek 3D tilt kartu
-        const card = document.getElementById('card');
-        document.addEventListener('pointermove', (e) => {
-            if (!started) return;
-            const x = (window.innerWidth / 2 - e.clientX) / 24;
-            const y = (window.innerHeight / 2 - e.clientY) / 24;
-            card.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
+      // ================== FLOATING EMOJIS ==================
+      function spawnFloatingEmojis(list = ['☁️', '✨', '🤍', '⭐', '💙', '🫂'], count = 14) {
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'float-emoji';
+          el.textContent = list[Math.floor(Math.random() * list.length)];
+          el.style.fontSize = `${19 + Math.random() * 14}px`;
+          el.style.left = `${15 + Math.random() * 70}%`;
+          el.style.bottom = `${10 + Math.random() * 20}%`;
+          el.style.setProperty('--rot', `${(Math.random() - 0.5) * 42}deg`);
+          el.style.animationDelay = `${Math.random() * 0.35}s`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 2200);
+        }
+      }
+
+      // ================== TAHAP 1: PUTAR TUAS ==================
+      let isSpinning = false;
+      btnSpin.addEventListener('click', () => {
+        if (isSpinning) return;
+        isSpinning = true;
+        btnSpin.disabled = true;
+        gachaStatus.textContent = 'Mengocok bola awan & bintang... ☁️✨';
+        gachaWrap.classList.add('spinning', 'shaking');
+
+        setTimeout(() => {
+          dispensedCapsule.classList.add('drop');
+          gachaStatus.textContent = 'Yeay! Satu kapsul bintang jatuh! ⭐';
+          launchConfetti(45);
+        }, 820);
+
+        setTimeout(() => {
+          stage1.classList.add('hidden');
+          stage2.classList.remove('hidden');
+          stage2.classList.add('pop-in');
+          isSpinning = false;
+          btnSpin.disabled = false;
+        }, 1650);
+      });
+
+      // ================== TAHAP 2: BUKA KAPSUL ==================
+      let isOpening = false;
+      btnOpenCapsule.addEventListener('click', () => {
+        if (isOpening) return;
+        isOpening = true;
+        heroCapsuleSvg.classList.add('cap-opening');
+        launchConfetti(110);
+        spawnFloatingEmojis(['✨', '⭐', '☁️', '🤍'], 10);
+
+        setTimeout(() => {
+          stage2.classList.add('hidden');
+          stage3.classList.remove('hidden');
+          stage3.classList.add('pop-in');
+          isOpening = false;
+        }, 720);
+      });
+
+      // ================== TAHAP 3: PERTANYAAN INTERAKTIF ==================
+      const teases = [
+        'Eits, ngga kena! 😜',
+        'Yakin nih? Coba lagi~',
+        'Tombolnya kabur tuh, pencet yang manis aja! 🤍',
+        'Hayo masa ngga sayang sih 🥺',
+        'Ngga bisa nolak pokoknya! ✨',
+      ];
+      let noAttempts = 0;
+
+      function dodgeNo(e) {
+        if (e) e.preventDefault();
+        noAttempts++;
+        const maxX = window.innerWidth < 400 ? 64 : 96;
+        const maxY = 46;
+        const rx = (Math.random() - 0.5) * 2 * maxX;
+        const ry = (Math.random() - 0.5) * 2 * maxY - 12;
+        const rr = (Math.random() - 0.5) * 14;
+
+        btnNo.style.transform = `translate(${rx}px, ${ry}px) rotate(${rr}deg)`;
+        teaseText.textContent = teases[(noAttempts - 1) % teases.length];
+
+        // Sedikit memperbesar tombol "Of course!" & "Sayang banget!"
+        const scale = Math.min(1 + noAttempts * 0.055, 1.24);
+        btnYes1.style.transform = `scale(${scale})`;
+        btnYes2.style.transform = `scale(${Math.min(1 + noAttempts * 0.03, 1.14)})`;
+      }
+
+      btnNo.addEventListener('mouseenter', dodgeNo);
+      btnNo.addEventListener('click', dodgeNo);
+      btnNo.addEventListener('touchstart', dodgeNo, { passive: false });
+
+      function goToGreetingCard() {
+        launchConfetti(110);
+        spawnFloatingEmojis();
+        showToast('Yeay! Aku juga sayang banget sama kamu 🤍');
+
+        stage3.classList.add('hidden');
+        stage4.classList.remove('hidden');
+        stage4.classList.add('pop-in');
+      }
+
+      btnYes1.addEventListener('click', goToGreetingCard);
+      btnYes2.addEventListener('click', goToGreetingCard);
+
+      // ================== TAHAP 4: UCAPAN, VOUCHER & REPLAY ==================
+      btnSparkle.addEventListener('click', () => {
+        launchConfetti(95);
+        spawnFloatingEmojis(['✨', '⭐', '☁️', '🤍'], 10);
+        showToast('Selamat Tahun Baru 2027, Sayang! ✨');
+      });
+
+      btnHug.addEventListener('click', () => {
+        spawnFloatingEmojis(['🫂', '🤍', '💙', '✨', '☁️'], 16);
+        showToast('Peluk hangat terkirim! Kangen banget 🫂');
+      });
+
+      voucherTickets.forEach((ticket) => {
+        ticket.addEventListener('click', () => {
+          const status = ticket.querySelector('.voucher-status');
+          if (!ticket.classList.contains('claimed')) {
+            ticket.classList.add('claimed');
+            status.textContent = 'Diklaim! ☁️';
+            spawnFloatingEmojis(['✨', '🎟️', '☁️', '🤍'], 8);
+            showToast(`Berhasil klaim: ${ticket.dataset.label} ✨`);
+          } else {
+            showToast('Voucher ini sudah kamu klaim ya sayang 🤍');
+          }
+        });
+      });
+
+      btnReplay.addEventListener('click', () => {
+        // Reset Stage 1
+        gachaWrap.classList.remove('spinning', 'shaking');
+        dispensedCapsule.classList.remove('drop');
+        gachaStatus.textContent = 'Ada 1 kapsul bintang spesial menunggumu~';
+
+        // Reset Stage 2
+        heroCapsuleSvg.classList.remove('cap-opening');
+
+        // Reset Stage 3
+        noAttempts = 0;
+        btnNo.style.transform = 'translate(0, 0) rotate(0deg)';
+        btnYes1.style.transform = 'scale(1)';
+        btnYes2.style.transform = 'scale(1)';
+        teaseText.textContent = 'Jawab yang jujur yaa sebelum buka suratnya~';
+
+        // Reset Vouchers
+        voucherTickets.forEach((t) => {
+          t.classList.remove('claimed');
+          t.querySelector('.voucher-status').textContent = 'Klaim';
         });
 
-        // Canvas kembang api + bintang
-        const canvas = document.getElementById('canvas');
-        const ctx = canvas.getContext('2d');
-        let cw = canvas.width = window.innerWidth;
-        let ch = canvas.height = window.innerHeight;
-        window.addEventListener('resize', () => {
-            cw = canvas.width = window.innerWidth;
-            ch = canvas.height = window.innerHeight;
-        });
-
-        const colors = ['#ff4d6d', '#ffd166', '#ff8fab', '#c77dff', '#ffffff', '#00f5d4'];
-        const rockets = [];
-        const particles = [];
-        const stars = Array.from({ length: 85 }, () => ({
-            x: Math.random() * cw,
-            y: Math.random() * ch,
-            r: Math.random() * 1.4 + 0.3,
-            p: Math.random() * Math.PI * 2
-        }));
-
-        class Rocket {
-            constructor(tx, ty, isHeart = false) {
-                this.x = tx + (Math.random() - 0.5) * 60;
-                this.y = ch + 10;
-                this.tx = tx;
-                this.ty = ty;
-                this.isHeart = isHeart;
-                this.color = colors[Math.floor(Math.random() * colors.length)];
-                const dist = Math.hypot(this.tx - this.x, this.ty - this.y);
-                this.vx = ((this.tx - this.x) / dist) * 13;
-                this.vy = ((this.ty - this.y) / dist) * 13;
-                this.dead = false;
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                particles.push(new Particle(this.x, this.y, '#ffd166', 0, 0, 0.5, 0.05));
-                if (this.y <= this.ty) {
-                    this.dead = true;
-                    explode(this.x, this.y, this.color, this.isHeart);
-                }
-            }
-            draw() {
-                ctx.fillStyle = '#fff';
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        class Particle {
-            constructor(x, y, color, vx, vy, size = 2.2, decay = 0.014) {
-                this.x = x; this.y = y; this.color = color;
-                this.vx = vx; this.vy = vy;
-                this.size = size; this.alpha = 1; this.decay = decay;
-            }
-            update() {
-                this.vx *= 0.965;
-                this.vy = this.vy * 0.965 + 0.04;
-                this.x += this.vx;
-                this.y += this.vy;
-                this.alpha -= this.decay;
-            }
-            draw() {
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, this.alpha);
-                ctx.fillStyle = this.color;
-                ctx.shadowBlur = 12;
-                ctx.shadowColor = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-        }
-
-        function explode(x, y, color, isHeart) {
-            const count = isHeart ? 52 : 44;
-            for (let i = 0; i < count; i++) {
-                const t = (Math.PI * 2 * i) / count;
-                if (isHeart) {
-                    const hx = 16 * Math.pow(Math.sin(t), 3);
-                    const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-                    particles.push(new Particle(x, y, '#ff4d6d', hx * 0.26, hy * 0.26, 2.5, 0.013));
-                } else {
-                    const spd = Math.random() * 5.8 + 1.4;
-                    particles.push(new Particle(x, y, color, Math.cos(t) * spd, Math.sin(t) * spd, 2.1, Math.random() * 0.012 + 0.011));
-                }
-            }
-        }
-
-        function launchRocket(x, y, isHeart = false) {
-            rockets.push(new Rocket(x, y, isHeart));
-        }
-
-        canvas.addEventListener('pointerdown', (e) => {
-            if (!started) return;
-            explode(e.clientX, e.clientY, colors[Math.floor(Math.random() * colors.length)], Math.random() > 0.4);
-        });
-
-        function animate() {
-            ctx.globalCompositeOperation = 'source-over';
-            ctx.fillStyle = 'rgba(6, 6, 11, 0.24)';
-            ctx.fillRect(0, 0, cw, ch);
-
-            const t = performance.now() * 0.002;
-            for (const s of stars) {
-                const a = 0.2 + 0.6 * Math.abs(Math.sin(t + s.p));
-                ctx.fillStyle = `rgba(255,255,255,${a})`;
-                ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            ctx.globalCompositeOperation = 'lighter';
-            for (let i = rockets.length - 1; i >= 0; i--) {
-                rockets[i].update();
-                rockets[i].draw();
-                if (rockets[i].dead) rockets.splice(i, 1);
-            }
-            for (let i = particles.length - 1; i >= 0; i--) {
-                particles[i].update();
-                particles[i].draw();
-                if (particles[i].alpha <= 0) particles.splice(i, 1);
-            }
-            requestAnimationFrame(animate);
-        }
-        animate();
-    </script>
+        stage4.classList.add('hidden');
+        stage1.classList.remove('hidden');
+        stage1.classList.add('pop-in');
+      });
+    })();
+  </script>
 </body>
 </html>
