@@ -189,6 +189,22 @@
       position: absolute;
       inset: 0;
     }
+
+    /* Smooth blinking animation for hopeful cat */
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    .eye-blink {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: blinkEyes 3.5s infinite;
+    }
+
+    /* Runaway button smooth dodge transition */
+    #btnNo {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
   </style>
 </head>
 <body class="relative flex items-center justify-center p-4 sm:p-6">
@@ -364,6 +380,85 @@
         </p>
       </div>
 
+      <!-- STAGE A.5: Cute Question Stage "Kamu sayang aku ngga?" -->
+      <div
+        id="questionStage"
+        class="hidden w-full bg-white/92 backdrop-blur-md rounded-[2rem] border-4 border-white shadow-[0_24px_60px_rgba(251,111,146,0.22)] p-6 sm:p-8 flex flex-col items-center text-center relative overflow-hidden"
+      >
+        <!-- Top Badge -->
+        <div class="inline-flex items-center gap-1.5 bg-sky-50 text-sky-600 px-4 py-1.5 rounded-full text-xs font-fredoka font-bold mb-2 border border-sky-100">
+          <span>🤫</span> Pertanyaan Wajib <span>💕</span>
+        </div>
+
+        <!-- Hopeful Blinking Cat SVG -->
+        <div class="animate-float my-1">
+          <svg viewBox="0 0 160 130" class="w-32 h-28 drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left Ear -->
+            <path d="M36 52 L26 16 L60 36 Z" fill="#FFE5D9" stroke="#6B4C4F" stroke-width="4" stroke-linejoin="round" />
+            <path d="M38 44 L33 25 L52 36 Z" fill="#FFB3C6" />
+            <!-- Right Ear -->
+            <path d="M124 52 L134 16 L100 36 Z" fill="#FFE5D9" stroke="#6B4C4F" stroke-width="4" stroke-linejoin="round" />
+            <path d="M122 44 L127 25 L108 36 Z" fill="#FFB3C6" />
+            <!-- Head -->
+            <ellipse cx="80" cy="74" rx="52" ry="44" fill="#FFF9F0" stroke="#6B4C4F" stroke-width="4" />
+            <!-- Blushing Cheeks -->
+            <ellipse cx="47" cy="83" rx="10" ry="6" fill="#FFB3C6" opacity="0.8" />
+            <ellipse cx="113" cy="83" rx="10" ry="6" fill="#FFB3C6" opacity="0.8" />
+            <!-- Big Sparkly Hopeful Eyes -->
+            <g class="eye-blink">
+              <circle cx="58" cy="69" r="7.5" fill="#6B4C4F" />
+              <circle cx="55.5" cy="66" r="2.8" fill="#FFFFFF" />
+              <circle cx="60.5" cy="72" r="1.4" fill="#FFFFFF" />
+              <circle cx="102" cy="69" r="7.5" fill="#6B4C4F" />
+              <circle cx="99.5" cy="66" r="2.8" fill="#FFFFFF" />
+              <circle cx="104.5" cy="72" r="1.4" fill="#FFFFFF" />
+            </g>
+            <!-- Tiny Nose -->
+            <ellipse cx="80" cy="76" rx="4" ry="2.8" fill="#FF8FAB" />
+            <!-- Hopeful shy mouth -->
+            <path d="M74 82 Q80 87 86 82" stroke="#6B4C4F" stroke-width="3" stroke-linecap="round" fill="none" />
+            <!-- Floating question mark / heart -->
+            <text x="122" y="34" font-size="22" font-family="Fredoka, sans-serif" fill="#FB6F92">?</text>
+            <!-- Paws folded -->
+            <ellipse cx="66" cy="112" rx="11" ry="8" fill="#FFF9F0" stroke="#6B4C4F" stroke-width="3.5" />
+            <ellipse cx="94" cy="112" rx="11" ry="8" fill="#FFF9F0" stroke="#6B4C4F" stroke-width="3.5" />
+          </svg>
+        </div>
+
+        <!-- Question Title & Tease Text -->
+        <h2 class="font-fredoka text-xl sm:text-2xl font-bold text-pastel-choco leading-snug mb-1.5">
+          Sebentar deh... sebelum buka ucapannya, kamu sayang aku ngga? 🥺
+        </h2>
+        <p id="teaseText" class="text-xs sm:text-sm font-semibold text-pastel-deep min-h-[20px] mb-5 transition-all">
+          Jawab yang jujur ya, jangan bohong~
+        </p>
+
+        <!-- Choices Area -->
+        <div class="flex flex-col items-center gap-2.5 w-full max-w-[280px] relative z-10">
+          <button
+            id="btnYesPrimary"
+            type="button"
+            class="bubble-btn w-full py-3 px-5 rounded-2xl bg-gradient-to-b from-pink-400 to-pastel-deep text-white font-fredoka font-semibold text-base shadow-[0_5px_0_#D84D72] active:shadow-[0_2px_0_#D84D72] transition-all duration-200"
+          >
+            Of course! 🤍
+          </button>
+          <button
+            id="btnYesSecondary"
+            type="button"
+            class="bubble-btn w-full py-2.5 px-5 rounded-2xl bg-pastel-peach text-pastel-choco font-fredoka font-semibold text-sm border-2 border-orange-100 shadow-[0_4px_0_#F2C8B3] active:shadow-[0_1px_0_#F2C8B3]"
+          >
+            Sayang banget! ✨
+          </button>
+          <button
+            id="btnNo"
+            type="button"
+            class="mt-1 py-2 px-5 rounded-2xl bg-slate-100 text-slate-500 font-fredoka font-semibold text-xs border-2 border-slate-200 shadow-sm cursor-pointer"
+          >
+            Ngga deh 😜
+          </button>
+        </div>
+      </div>
+
       <!-- STAGE B: Opened Surprise Greeting Card -->
       <div
         id="greetingCardStage"
@@ -471,9 +566,15 @@
       const btnBackspace = document.getElementById('btnBackspace');
 
       const giftBoxStage = document.getElementById('giftBoxStage');
+      const questionStage = document.getElementById('questionStage');
       const greetingCardStage = document.getElementById('greetingCardStage');
       const openGiftBtn = document.getElementById('openGiftBtn');
       const giftLid = document.getElementById('giftLid');
+
+      const teaseText = document.getElementById('teaseText');
+      const btnYesPrimary = document.getElementById('btnYesPrimary');
+      const btnYesSecondary = document.getElementById('btnYesSecondary');
+      const btnNo = document.getElementById('btnNo');
 
       const btnHug = document.getElementById('btnHug');
       const btnConfetti = document.getElementById('btnConfetti');
@@ -684,13 +785,60 @@
         launchConfetti(110);
         setTimeout(() => launchConfetti(50), 280);
 
-        // Reveal sweet greeting card
+        // Reveal cute question stage first
         setTimeout(() => {
           giftBoxStage.classList.add('hidden');
-          greetingCardStage.classList.remove('hidden');
-          greetingCardStage.classList.add('card-pop-in');
+          questionStage.classList.remove('hidden');
+          questionStage.classList.add('card-pop-in');
         }, 720);
       });
+
+      // ================== QUESTION STAGE INTERACTION ==================
+      const teaseMessages = [
+        'Eits, ga bisa diklik! 😜',
+        'Yakin nih? Coba lagi!',
+        'Tombolnya kabur tuh, pencet yang pink aja~ 🥰',
+        'Hayo masa ngga sayang sih 🥺',
+        'Gabisa nolak pokoknya! 💕',
+      ];
+      let noAttempts = 0;
+
+      function dodgeNoButton(e) {
+        if (e) e.preventDefault();
+        noAttempts++;
+
+        // Random smooth offset inside card bounds
+        const maxX = window.innerWidth < 400 ? 70 : 105;
+        const maxY = 55;
+        const randX = (Math.random() - 0.5) * 2 * maxX;
+        const randY = (Math.random() - 0.5) * 2 * maxY - 18;
+        const randRot = (Math.random() - 0.5) * 18;
+
+        btnNo.style.transform = `translate(${randX}px, ${randY}px) rotate(${randRot}deg)`;
+        teaseText.textContent = teaseMessages[(noAttempts - 1) % teaseMessages.length];
+
+        // Slightly grow the "Of course!" button each time
+        const newScale = Math.min(1 + noAttempts * 0.06, 1.28);
+        btnYesPrimary.style.transform = `scale(${newScale})`;
+      }
+
+      btnNo.addEventListener('mouseenter', dodgeNoButton);
+      btnNo.addEventListener('click', dodgeNoButton);
+      btnNo.addEventListener('touchstart', dodgeNoButton, { passive: false });
+
+      function acceptLoveAnswer() {
+        launchConfetti(95);
+        spawnHugHearts();
+        showToast('Yeay! Aku juga sayang banget sama kamu! 💖');
+
+        questionStage.classList.add('hidden');
+        questionStage.classList.remove('card-pop-in');
+        greetingCardStage.classList.remove('hidden');
+        greetingCardStage.classList.add('card-pop-in');
+      }
+
+      btnYesPrimary.addEventListener('click', acceptLoveAnswer);
+      btnYesSecondary.addEventListener('click', acceptLoveAnswer);
 
       // ================== HUG & SURPRISE BUTTONS ==================
       function spawnHugHearts() {
@@ -729,6 +877,14 @@
         giftLid.classList.remove('lid-open');
         openGiftBtn.classList.remove('box-open-out');
         openGiftBtn.classList.add('gift-wiggle');
+
+        // Reset question stage state
+        noAttempts = 0;
+        btnNo.style.transform = 'translate(0, 0) rotate(0deg)';
+        btnYesPrimary.style.transform = 'scale(1)';
+        teaseText.textContent = 'Jawab yang jujur ya, jangan bohong~';
+        questionStage.classList.add('hidden');
+        questionStage.classList.remove('card-pop-in');
 
         greetingCardStage.classList.add('hidden');
         greetingCardStage.classList.remove('card-pop-in');
